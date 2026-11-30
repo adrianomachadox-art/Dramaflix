@@ -172,7 +172,7 @@ async function sync(){if(!connected){try{await account.get();connected=true}catc
  notify(`Sincronização concluída. ${created} novos item(ns), ${updated} atualização(ões). Itens remotos não correspondentes não foram apagados.`);
  }catch(e){notify('Falha na sincronização. Confirme as permissões da tabela catalogo e o schema.\n'+(e.message||e));}}
 async function loadRemote(){try{const r=await listRemote();if(r.rows.length&&window.movies){window.movies=r.rows.map(mapRow);if(typeof window.render==='function')window.render();}}catch(e){console.info('Appwrite indisponível/publicação sem leitura habilitada. Mantendo catálogo local.',e);}}
-const bar=document.getElementById('adminbar');if(bar){bar.insertAdjacentHTML('beforeend','<button class="btn secondary" id="dfAppwriteLogin">Conectar Appwrite</button><button class="btn secondary" id="dfAppwriteSync">Sincronizar catálogo</button>');document.getElementById('dfAppwriteLogin').addEventListener('click',login);document.getElementById('dfAppwriteSync').addEventListener('click',sync);}
+const bar=document.getElementById('adminbar');if(bar){const ensureBridgeButtons=()=>{if(!document.getElementById('dfAppwriteLogin')){const b=document.createElement('button');b.className='btn secondary';b.id='dfAppwriteLogin';b.textContent='Conectar Appwrite';b.onclick=login;bar.appendChild(b);}if(!document.getElementById('dfAppwriteSync')){const b=document.createElement('button');b.className='btn secondary';b.id='dfAppwriteSync';b.textContent='Sincronizar catálogo';b.onclick=sync;bar.appendChild(b);}};ensureBridgeButtons();setTimeout(ensureBridgeButtons,500);}
 await loadRemote();
 // Configurações compartilhadas: Mais Assistidos e WhatsApp via tabela configuracoes.
 const cfgTable='configuracoes';
