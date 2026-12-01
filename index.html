@@ -707,3 +707,10 @@ header,main,section,.hero,.footer,.adminbar{position:relative;z-index:1}
 <style id="remove-hero-buttons">
 #inicio .hero-inner button,#inicio .hero-inner .btn,#inicio .hero-inner a.btn{display:none!important;}
 </style>
+
+<style id="final-static-cinema-background">
+/* Usar a nova arte estática enviada em assets como fundo da página inicial */
+#inicio.hero{background-image:url('/assets/29639b58-1c80-41a5-80e3-b9d9fe8846df%20(1).png')!important;background-color:#080208!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;min-height:clamp(480px,50vw,850px)!important;padding:0!important;display:block!important;}
+#inicio .hero-inner,#inicio #heroFeatureStrip,#inicio .hero-feature-strip,#inicio:before,#inicio:after{display:none!important;visibility:hidden!important;opacity:0!important;}
+@media(max-width:750px){#inicio.hero{min-height:360px!important;background-size:contain!important;background-position:center top!important;background-color:#080208!important;}}
+</style>
