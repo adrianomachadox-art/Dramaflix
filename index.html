@@ -682,3 +682,13 @@ header,main,section,.hero,.footer,.adminbar{position:relative;z-index:1}
 #inicio #heroFeatureStrip,#inicio .hero-feature-strip{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 #inicio .feature-frame,#inicio .feature-frame span{display:none!important}
 </style>
+
+<style id="hero-cleanup-fix">
+/* Correção definitiva: eliminar arte antiga, faixa de banners e sobreposição duplicada */
+#inicio.hero{background-image:none!important;background:#080208!important;min-height:430px!important;padding:110px 5% 65px!important;}
+#inicio #pinkFilmStage,#inicio #pinkFilmWindows,#inicio .pink-film-overlay,#inicio .pink-window,#inicio #heroFeatureStrip,#inicio .hero-feature-strip{display:none!important;visibility:hidden!important;opacity:0!important;}
+#inicio.hero:before,#inicio.hero:after,#inicio .hero-inner:before,#inicio .hero-inner:after{content:none!important;display:none!important;background:none!important;}
+#inicio .hero-inner{width:min(700px,90%)!important;max-width:700px!important;flex:0 1 auto!important;position:relative!important;z-index:1!important;}
+#inicio h1{font-size:clamp(38px,5vw,72px)!important;line-height:1.08!important;margin:12px 0 20px!important;}
+@media(max-width:750px){#inicio.hero{min-height:auto!important;padding:95px 6% 40px!important}#inicio .hero-inner{width:100%!important}}
+</style>
