@@ -693,3 +693,11 @@ header,main,section,.hero,.footer,.adminbar{position:relative;z-index:1}
 @media(max-width:1050px){#inicio #heroFeatureStrip{left:5%!important;right:5%!important;top:auto!important;width:90%!important;height:clamp(270px,45vw,430px)!important;min-height:0!important;padding:0!important;gap:2%!important;margin:0 auto!important}}
 @media(max-width:560px){#inicio #heroFeatureStrip{width:100%!important;left:0!important;right:0!important;height:230px!important;gap:1.5%!important}#inicio #heroFeatureStrip .feature-frame{flex-basis:32.8%!important;width:32.8%!important}}
 </style>
+<style id="final-reference-window-fit">
+/* Correção fina: encaixe das três capas nos recortes da arte de referência */
+@media(min-width:1051px){
+ #inicio #heroFeatureStrip{left:37%!important;right:6.5%!important;top:17.5%!important;bottom:17.5%!important;width:auto!important;height:auto!important;}
+ #inicio #heroFeatureStrip .feature-frame,#inicio #heroFeatureStrip .feature-frame:nth-child(1),#inicio #heroFeatureStrip .feature-frame:nth-child(2),#inicio #heroFeatureStrip .feature-frame:nth-child(3){flex:0 0 31.5%!important;width:31.5%!important;}
+ #inicio #heroFeatureStrip{gap:2.3%!important}
+}
+</style>
