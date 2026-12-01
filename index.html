@@ -717,3 +717,16 @@ header,main,section,.hero,.footer,.adminbar{position:relative;z-index:1}
 #inicio .hero-inner{width:min(720px,90%)!important;max-width:720px!important;flex:0 1 720px!important}
 @media(max-width:1050px){#inicio .hero-inner{width:100%!important;max-width:100%!important;flex:0 0 auto!important}}
 </style>
+
+<style id="showcase-posters-inside-artwork">
+/* Banners como camadas independentes dentro dos três recortes da arte */
+#inicio #heroFeatureStrip,#inicio .hero-feature-strip{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;overflow:hidden!important;z-index:3!important}
+#inicio #heroFeatureStrip:before,#inicio #heroFeatureStrip:after{display:none!important;content:none!important}
+#inicio #heroFeatureStrip .feature-frame,#inicio #heroFeatureStrip .feature-frame:nth-child(1),#inicio #heroFeatureStrip .feature-frame:nth-child(2),#inicio #heroFeatureStrip .feature-frame:nth-child(3){position:absolute!important;display:block!important;overflow:hidden!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;padding:0!important;margin:0!important;transform:none!important;height:auto!important;min-width:0!important;max-height:none!important;flex:none!important;width:auto!important}
+#inicio #heroFeatureStrip .feature-frame:nth-child(1){left:25.7%!important;top:17.2%!important;width:22.1%!important;height:64.2%!important}
+#inicio #heroFeatureStrip .feature-frame:nth-child(2){left:49.1%!important;top:13.5%!important;width:24.4%!important;height:67.5%!important}
+#inicio #heroFeatureStrip .feature-frame:nth-child(3){left:75.2%!important;top:17.2%!important;width:21.7%!important;height:64.2%!important}
+#inicio #heroFeatureStrip .feature-frame img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;opacity:1!important}
+#inicio #heroFeatureStrip .feature-frame span{display:none!important}
+@media(max-width:1050px){#inicio #heroFeatureStrip{display:none!important}}
+</style>
