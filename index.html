@@ -330,6 +330,20 @@ header{padding:10px 3.5%;gap:24px;background:#101820!important;border-bottom-col
 .shelves{padding:17px 3.2% 10px!important;background:transparent!important}.shelves .section-head{margin-bottom:12px!important}.shelves .section-head h2{font-size:18px!important;font-weight:700!important}.shelf{gap:12px!important;padding:2px 2px 16px!important}.shelf .movie{flex:0 0 clamp(140px,13vw,185px)!important;width:clamp(140px,13vw,185px)!important;min-width:clamp(140px,13vw,185px)!important}.shelf .poster{aspect-ratio:2/3!important;border-radius:7px!important}.shelf .movie h3{font-size:13px!important;min-height:36px!important;max-height:36px!important}.shelf-nav{top:5px!important;right:3.2%!important}
 @media(max-width:750px){.hero{height:390px!important;min-height:390px!important;padding:0 4%!important}.hero-inner{width:85%!important;max-width:85%!important;margin-bottom:30px!important}.hero h1{font-size:40px!important}.hero p{font-size:14px!important;max-width:90%!important}.shelves{padding:15px 4% 8px!important}.shelf .movie{flex:0 0 140px!important;width:140px!important;min-width:140px!important}}
 </style>
+
+<style id="poster-hover-polish">
+/* Refinamento visual das capas, com destaque suave e convite a abrir detalhes */
+.shelf .movie{transform-origin:center bottom!important;transition:transform .22s ease,filter .22s ease!important;position:relative!important}
+.shelf .poster{position:relative!important;overflow:hidden!important;isolation:isolate!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:0 5px 16px rgba(0,0,0,.28)!important;transition:border-color .22s,box-shadow .22s!important}
+.shelf .poster img{transform:scale(1)!important;transition:transform .35s ease,filter .35s ease!important}
+.shelf .poster:after{content:'VER DETALHES  ›';position:absolute;left:0;right:0;bottom:0;padding:34px 8px 11px;text-align:center;font-size:11px;font-weight:800;letter-spacing:.7px;color:#fff;background:linear-gradient(0deg,rgba(10,7,12,.92),transparent);opacity:0;transform:translateY(5px);transition:opacity .2s,transform .2s;pointer-events:none;z-index:2}
+.shelf .movie:hover .poster:after,.shelf .movie:focus-within .poster:after{opacity:1;transform:translateY(0)}
+.shelf .movie:hover .poster img,.shelf .movie:focus-within .poster img{transform:scale(1.055)!important;filter:saturate(1.08)!important}
+.shelf .movie:hover .poster,.shelf .movie:focus-within .poster{border-color:rgba(255,79,163,.65)!important;box-shadow:0 12px 28px rgba(255,79,163,.14),0 14px 30px rgba(0,0,0,.4)!important}
+.shelf .movie h3{transition:color .2s!important}.shelf .movie:hover h3{color:#ff85c6!important}
+@media(max-width:750px){.shelf .poster:after{display:none!important}.shelf .movie:hover{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.shelf .movie,.shelf .poster img,.shelf .poster:after{transition:none!important}}
+</style>
 </body>
 <style>
 /* Atmosfera cinematográfica decorativa */
