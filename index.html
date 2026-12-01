@@ -310,6 +310,15 @@ header{padding:10px 3.5%;gap:24px;background:#101820!important;border-bottom-col
 <script id="shelf-arrow-controls">
 (()=>{function addControls(){document.querySelectorAll('.shelves .shelf').forEach(shelf=>{if(shelf.dataset.navReady)return;shelf.dataset.navReady='1';const section=shelf.closest('.shelves');if(!section)return;const controls=document.createElement('div');controls.className='shelf-nav';controls.innerHTML='<button type="button" aria-label="Anterior">‹</button><button type="button" aria-label="Próximo">›</button>';controls.children[0].addEventListener('click',()=>shelf.scrollBy({left:-Math.max(260,shelf.clientWidth*.75),behavior:'smooth'}));controls.children[1].addEventListener('click',()=>shelf.scrollBy({left:Math.max(260,shelf.clientWidth*.75),behavior:'smooth'}));section.appendChild(controls);});}addControls();const root=document.querySelector('#maisassistidos')?.parentElement||document.body;new MutationObserver(addControls).observe(root,{childList:true,subtree:true});})();
 </script>
+
+<style id="shelves-portrait-covers">
+/* Fileiras com capas verticais, estilo pôster */
+.shelf .movie{flex:0 0 clamp(145px,14vw,190px)!important;width:clamp(145px,14vw,190px)!important;min-width:clamp(145px,14vw,190px)!important}
+.shelf .poster{aspect-ratio:2/3!important;width:100%!important;height:auto!important;max-height:none!important}
+.shelf .poster img{width:100%!important;height:100%!important;object-fit:cover!important}
+.shelf .movie h3{font-size:13px!important;line-height:1.35!important;min-height:36px!important;max-height:36px!important;margin:8px 2px 0!important}
+@media(max-width:750px){.shelf .movie{flex:0 0 145px!important;width:145px!important;min-width:145px!important}.shelf .poster{aspect-ratio:2/3!important}}
+</style>
 </body>
 <style>
 /* Atmosfera cinematográfica decorativa */
