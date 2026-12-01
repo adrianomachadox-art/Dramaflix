@@ -710,3 +710,10 @@ header,main,section,.hero,.footer,.adminbar{position:relative;z-index:1}
 }
 @media(max-width:1050px){#inicio.hero{background-size:cover!important;background-position:center center!important}}
 </style>
+<style id="remove-homepage-feature-posters">
+/* Solicitação: remover completamente os três banners da página inicial */
+#inicio #heroFeatureStrip,#inicio .hero-feature-strip{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+#inicio.hero{background-position:center center!important}
+#inicio .hero-inner{width:min(720px,90%)!important;max-width:720px!important;flex:0 1 720px!important}
+@media(max-width:1050px){#inicio .hero-inner{width:100%!important;max-width:100%!important;flex:0 0 auto!important}}
+</style>
