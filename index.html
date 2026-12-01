@@ -676,3 +676,9 @@ header,main,section,.hero,.footer,.adminbar{position:relative;z-index:1}
 @media(max-width:1050px){#inicio.hero{min-height:unset!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;padding:90px 4% 32px!important;gap:24px!important;background-size:cover!important;background-position:center!important}#inicio .hero-inner{width:100%!important;max-width:100%!important;flex:0 0 auto!important}#inicio #heroFeatureStrip{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:min(90%,720px)!important;height:clamp(230px,40vw,340px)!important;margin:0 auto!important;gap:2%!important}}
 @media(max-width:560px){#inicio.hero{padding:75px 4% 25px!important}#inicio #heroFeatureStrip{width:100%!important;height:210px!important;gap:1.5%!important}#inicio #heroFeatureStrip .feature-frame{flex-basis:32.8%!important;width:32.8%!important}}
 </style>
+
+<style id="remove-hero-feature-banners">
+/* Remover as três capas e títulos da faixa da página inicial */
+#inicio #heroFeatureStrip,#inicio .hero-feature-strip{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+#inicio .feature-frame,#inicio .feature-frame span{display:none!important}
+</style>
