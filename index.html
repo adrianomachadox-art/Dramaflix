@@ -701,3 +701,12 @@ header,main,section,.hero,.footer,.adminbar{position:relative;z-index:1}
  #inicio #heroFeatureStrip{gap:2.3%!important}
 }
 </style>
+<style id="reference-artwork-final-alignment">
+/* Ajuste responsivo sincronizado com a arte original: evitar deslocamento por crop do background */
+@media(min-width:1051px){
+ #inicio.hero{background-size:100% 100%!important;background-position:center center!important;}
+ #inicio #heroFeatureStrip{left:37.35%!important;right:6.4%!important;top:17.5%!important;bottom:17.5%!important;height:auto!important;width:auto!important;padding:0!important;gap:2.1%!important;}
+ #inicio #heroFeatureStrip .feature-frame,#inicio #heroFeatureStrip .feature-frame:nth-child(1),#inicio #heroFeatureStrip .feature-frame:nth-child(2),#inicio #heroFeatureStrip .feature-frame:nth-child(3){flex:0 0 31.55%!important;width:31.55%!important;}
+}
+@media(max-width:1050px){#inicio.hero{background-size:cover!important;background-position:center center!important}}
+</style>
