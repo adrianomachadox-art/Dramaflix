@@ -160,8 +160,10 @@ async function compressHeroImage(file){return new Promise((resolve,reject)=>{con
 heroKeys.forEach((key,i)=>{const img=document.getElementById('heroPoster'+(i+1));img.src=heroDefaults[i];img.parentElement.addEventListener('click',()=>{if(document.body.classList.contains('admin-on'))document.getElementById('heroImgInput'+(i+1)).click()})});
 const editStrip=document.createElement('button');editStrip.className='btn secondary';editStrip.textContent='Alterar capas do banner';editStrip.id='editHeroImages';document.getElementById('adminbar').appendChild(editStrip);editStrip.addEventListener('click',()=>{const n=prompt('Qual capa deseja trocar? Digite 1, 2 ou 3:');if(['1','2','3'].includes(n))document.getElementById('heroImgInput'+n).click()});
 </script><script type="module">
+try{
+
 // Bridge Appwrite atualizado: TablesDB (API atual), carga remota e sincronização sem exclusões.
-import {Client,Account,TablesDB,ID,Query,Storage} from 'https://esm.sh/appwrite@17.0.0?bundle';
+const {Client,Account,TablesDB,ID,Query,Storage}=await import('https://esm.sh/appwrite@17.0.0?bundle');
 const cfg={endpoint:'https://cloud.appwrite.io/v1',project:'6b0d7c7b000ed821045b',db:'dramaflix_db',table:'catalogo'};
 const client=new Client().setEndpoint(cfg.endpoint).setProject(cfg.project), account=new Account(client), db=new TablesDB(client);
 let connected=false;
@@ -201,6 +203,8 @@ async function persistBannerFile(index,file){if(!file)return;try{await account.g
 heroKeys.forEach((key,i)=>{const input=document.getElementById('heroImgInput'+(i+1));if(input)input.addEventListener('change',e=>{const file=e.target.files?.[0];if(file)persistBannerFile(i,file);input.value=''})});
 await loadBannerRefs();
 await loadSharedConfig();
+
+}catch(dfBootErr){window.__dfBootErrors=window.__dfBootErrors||[];window.__dfBootErrors.push('Inicialização Appwrite: '+(dfBootErr&&dfBootErr.message?dfBootErr.message:String(dfBootErr)));window.dramaflixBridgeError=dfBootErr;console.error('Dramaflix Appwrite bootstrap failed',dfBootErr);}
 </script>
 <script>
 // Ferramentas de contingência: exportar/importar catálogo local em JSON.
