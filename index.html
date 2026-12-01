@@ -163,7 +163,7 @@ const editStrip=document.createElement('button');editStrip.className='btn second
 try{
 
 // Bridge Appwrite atualizado: TablesDB (API atual), carga remota e sincronização sem exclusões.
-const {Client,Account,TablesDB,ID,Query,Storage}=await import('https://esm.sh/appwrite@18.0.0?bundle');
+const {Client,Account,TablesDB,ID,Query,Storage}=await import('https://esm.sh/appwrite@29.5.0?bundle');
 const cfg={endpoint:'https://cloud.appwrite.io/v1',project:'6b0d7c7b000ed821045b',db:'dramaflix_db',table:'catalogo'};
 const client=new Client().setEndpoint(cfg.endpoint).setProject(cfg.project), account=new Account(client), db=new TablesDB(client);
 let connected=false;
