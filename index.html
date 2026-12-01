@@ -319,6 +319,17 @@ header{padding:10px 3.5%;gap:24px;background:#101820!important;border-bottom-col
 .shelf .movie h3{font-size:13px!important;line-height:1.35!important;min-height:36px!important;max-height:36px!important;margin:8px 2px 0!important}
 @media(max-width:750px){.shelf .movie{flex:0 0 145px!important;width:145px!important;min-width:145px!important}.shelf .poster{aspect-ratio:2/3!important}}
 </style>
+
+<style id="looke-inspired-wide-banner">
+/* Referência Looke: banner panorâmico de largura total + fileiras de pôsteres */
+.hero{width:100%;min-height:clamp(390px,58vw,600px)!important;height:clamp(390px,58vw,600px)!important;padding:0 5%!important;align-items:flex-end!important;background-position:center center!important;background-size:cover!important;border:0!important;}
+.hero-inner{width:min(650px,65%)!important;max-width:650px!important;margin:0 0 52px!important;padding:28px 0!important;z-index:3!important}
+.hero-feature-strip{display:none!important}
+.hero:after{content:''!important;position:absolute!important;inset:0!important;right:auto!important;bottom:auto!important;letter-spacing:normal!important;background:linear-gradient(90deg,#08080c 0%,rgba(8,8,12,.78) 33%,rgba(8,8,12,.12) 78%),linear-gradient(0deg,#08080c 0%,transparent 38%)!important;pointer-events:none!important}
+.hero h1{font-size:clamp(42px,6vw,76px)!important;margin-bottom:12px!important}.hero p{max-width:520px!important}.hero .btn{margin-top:8px!important}
+.shelves{padding:17px 3.2% 10px!important;background:transparent!important}.shelves .section-head{margin-bottom:12px!important}.shelves .section-head h2{font-size:18px!important;font-weight:700!important}.shelf{gap:12px!important;padding:2px 2px 16px!important}.shelf .movie{flex:0 0 clamp(140px,13vw,185px)!important;width:clamp(140px,13vw,185px)!important;min-width:clamp(140px,13vw,185px)!important}.shelf .poster{aspect-ratio:2/3!important;border-radius:7px!important}.shelf .movie h3{font-size:13px!important;min-height:36px!important;max-height:36px!important}.shelf-nav{top:5px!important;right:3.2%!important}
+@media(max-width:750px){.hero{height:390px!important;min-height:390px!important;padding:0 4%!important}.hero-inner{width:85%!important;max-width:85%!important;margin-bottom:30px!important}.hero h1{font-size:40px!important}.hero p{font-size:14px!important;max-width:90%!important}.shelves{padding:15px 4% 8px!important}.shelf .movie{flex:0 0 140px!important;width:140px!important;min-width:140px!important}}
+</style>
 </body>
 <style>
 /* Atmosfera cinematográfica decorativa */
