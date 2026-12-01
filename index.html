@@ -155,7 +155,7 @@ heroKeys.forEach((key,i)=>{const img=document.getElementById('heroPoster'+(i+1))
 const editStrip=document.createElement('button');editStrip.className='btn secondary';editStrip.textContent='Alterar capas do banner';editStrip.id='editHeroImages';document.getElementById('adminbar').appendChild(editStrip);editStrip.addEventListener('click',()=>{const n=prompt('Qual capa deseja trocar? Digite 1, 2 ou 3:');if(['1','2','3'].includes(n))document.getElementById('heroImgInput'+n).click()});
 </script><script type="module">
 // Bridge Appwrite atualizado: TablesDB (API atual), carga remota e sincronização sem exclusões.
-import {Client,Account,TablesDB,ID,Query} from 'https://esm.sh/appwrite@17.0.0';
+import {Client,Account,TablesDB,ID,Query,Storage} from 'https://esm.sh/appwrite@17.0.0?bundle';
 const cfg={endpoint:'https://cloud.appwrite.io/v1',project:'6b0d7c7b000ed821045b',db:'dramaflix_db',table:'catalogo'};
 const client=new Client().setEndpoint(cfg.endpoint).setProject(cfg.project), account=new Account(client), db=new TablesDB(client);
 let connected=false;
@@ -187,7 +187,7 @@ async function syncSharedConfig(){if(!connected){try{await account.get();connect
 if(bar){bar.insertAdjacentHTML('beforeend','<button class="btn secondary" id="dfAppwriteConfigSync">Sincronizar configurações</button>');document.getElementById('dfAppwriteConfigSync').addEventListener('click',syncSharedConfig);}
 
 // Sincronização remota das imagens de destaque (Appwrite Storage).
-import {Storage} from 'https://esm.sh/appwrite@17.0.0';
+
 const storage=new Storage(client), bannerCfgKey='dramaflix_banner_storage_v1';
 const bannerUrl=(fileId)=>cfg.endpoint+'/storage/buckets/dramaflix_media/files/'+encodeURIComponent(fileId)+'/view?project='+encodeURIComponent(cfg.project);
 async function loadBannerRefs(){try{const rows=(await listConfigRows()).rows;const r=rows.find(x=>x.chave===bannerCfgKey);if(!r||!r.valor)return;const ids=JSON.parse(r.valor);if(!Array.isArray(ids))return;ids.forEach((id,i)=>{if(id){const im=document.getElementById('heroPoster'+(i+1));if(im)im.src=bannerUrl(id)}})}catch(e){console.info('Banner remoto ainda não configurado',e)}}
