@@ -643,135 +643,16 @@ header,main,section,.hero,.footer,.adminbar{position:relative;z-index:1}
 })();
 </script>
 
-<style id="crisdrama-reference-image-layout">
-/* Layout de referência enviado: cinema dourado, cortinas e poltronas, sem caju */
-#inicio.hero{
- position:relative!important;min-height:clamp(650px,62vw,900px)!important;
- background-image:linear-gradient(90deg,rgba(7,4,8,.94) 0%,rgba(7,4,8,.80) 23%,rgba(7,4,8,.12) 52%,rgba(7,4,8,.02) 100%),url('/assets/011dbd10-e3a9-4ccd-b6c3-93b4c2a17d83.png')!important;
- background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;
- overflow:hidden!important;border:0!important;isolation:isolate!important;
-}
-#inicio.hero:before,#inicio.hero:after,#inicio .hero-inner:after{display:none!important;content:none!important}
-#inicio .hero-inner{position:relative!important;z-index:5!important;width:33%!important;max-width:450px!important;flex:0 0 33%!important}
-#inicio #heroFeatureStrip{
- position:absolute!important;right:3.2%!important;top:50%!important;left:auto!important;
- width:min(65vw,980px)!important;height:min(43vw,570px)!important;min-height:390px!important;
- transform:translateY(-50%)!important;display:flex!important;align-items:center!important;justify-content:center!important;
- gap:1.3%!important;padding:6.3% 6.2%!important;opacity:1!important;overflow:visible!important;
- filter:none!important;z-index:3!important;isolation:isolate!important;
-}
-#inicio #heroFeatureStrip:before,#inicio #heroFeatureStrip:after{content:none!important;display:none!important}
-#inicio #heroFeatureStrip .feature-frame,
-#inicio #heroFeatureStrip .feature-frame:nth-child(1),
-#inicio #heroFeatureStrip .feature-frame:nth-child(2),
-#inicio #heroFeatureStrip .feature-frame:nth-child(3){
- flex:1 1 0!important;width:0!important;min-width:0!important;height:100%!important;max-height:none!important;
- position:relative!important;transform:none!important;overflow:hidden!important;border:3px solid #e6b34f!important;
- border-radius:12px!important;background:#170b12!important;
- box-shadow:0 0 0 3px #713d09,0 12px 26px #000b,inset 0 0 12px #f6ce67!important;
-}
-#inicio #heroFeatureStrip .feature-frame:nth-child(2){z-index:4!important}
-#inicio #heroFeatureStrip .feature-frame img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;opacity:1!important}
-#inicio #heroFeatureStrip .feature-frame span{display:none!important}
-@media(max-width:1050px){
- #inicio.hero{min-height:unset!important;display:flex!important;flex-direction:column!important;gap:24px!important;padding:60px 4% 38px!important;background-position:center!important;background-size:cover!important}
- #inicio .hero-inner{width:100%!important;max-width:100%!important;flex:0 0 auto!important}
- #inicio #heroFeatureStrip{position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;width:min(100%,950px)!important;height:clamp(300px,48vw,500px)!important;min-height:0!important;margin:0 auto!important;padding:5.8% 5.5%!important}
-}
-@media(max-width:560px){
- #inicio.hero{padding:38px 4% 28px!important}
- #inicio #heroFeatureStrip{height:245px!important;padding:22px 18px!important;gap:7px!important}
- #inicio #heroFeatureStrip .feature-frame{border-width:2px!important;border-radius:8px!important}
-}
-</style><style id="card-watch-version-buttons">.cover-watch-actions{position:absolute;left:5px;right:5px;bottom:7px;display:flex;flex-direction:column;gap:5px;z-index:5}.cover-watch-btn{display:block;text-align:center;background:#e91680;color:#fff;text-decoration:none;font-size:clamp(9px,1vw,12px);font-weight:800;line-height:1.2;padding:8px 4px;border-radius:7px;box-shadow:0 2px 10px #0009;transition:.2s}.cover-watch-btn:hover{background:#ff4ca8;transform:translateY(-1px)}.poster{position:relative;overflow:hidden}@media(max-width:500px){.cover-watch-btn{font-size:9px;padding:6px 2px}}</style><style id="align-posters-with-reference-film-holes">
-/* Posters positioned directly inside the three openings of the uploaded cinema artwork. Hide the older independent reel frame. */
-#inicio #heroFeatureStrip{position:absolute!important;left:34.7%!important;right:5.1%!important;top:17.3%!important;width:auto!important;height:69.5%!important;min-height:0!important;max-width:none!important;transform:none!important;padding:0!important;margin:0!important;display:flex!important;align-items:stretch!important;justify-content:space-between!important;gap:1.9%!important;filter:none!important;opacity:1!important;overflow:visible!important;background:none!important;z-index:4!important}
-#inicio #heroFeatureStrip:before,#inicio #heroFeatureStrip:after{display:none!important;content:none!important}
-#inicio #heroFeatureStrip .feature-frame,#inicio #heroFeatureStrip .feature-frame:nth-child(1),#inicio #heroFeatureStrip .feature-frame:nth-child(2),#inicio #heroFeatureStrip .feature-frame:nth-child(3){flex:0 0 31.5%!important;width:31.5%!important;height:100%!important;min-width:0!important;max-height:none!important;margin:0!important;padding:0!important;transform:none!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:hidden!important}
-#inicio #heroFeatureStrip .feature-frame img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;opacity:1!important;border-radius:0!important}
-#inicio #heroFeatureStrip .feature-frame span{display:none!important}
-@media(max-width:1050px){#inicio #heroFeatureStrip{left:5%!important;right:5%!important;top:auto!important;width:90%!important;height:clamp(270px,45vw,430px)!important;min-height:0!important;padding:0!important;gap:2%!important;margin:0 auto!important}}
-@media(max-width:560px){#inicio #heroFeatureStrip{width:100%!important;left:0!important;right:0!important;height:230px!important;gap:1.5%!important}#inicio #heroFeatureStrip .feature-frame{flex-basis:32.8%!important;width:32.8%!important}}
-</style>
-<style id="final-reference-window-fit">
-/* Correção fina: encaixe das três capas nos recortes da arte de referência */
-@media(min-width:1051px){
- #inicio #heroFeatureStrip{left:37%!important;right:6.5%!important;top:17.5%!important;bottom:17.5%!important;width:auto!important;height:auto!important;}
- #inicio #heroFeatureStrip .feature-frame,#inicio #heroFeatureStrip .feature-frame:nth-child(1),#inicio #heroFeatureStrip .feature-frame:nth-child(2),#inicio #heroFeatureStrip .feature-frame:nth-child(3){flex:0 0 31.5%!important;width:31.5%!important;}
- #inicio #heroFeatureStrip{gap:2.3%!important}
-}
-</style>
-<style id="reference-artwork-final-alignment">
-/* Ajuste responsivo sincronizado com a arte original: evitar deslocamento por crop do background */
-@media(min-width:1051px){
- #inicio.hero{background-size:100% 100%!important;background-position:center center!important;}
- #inicio #heroFeatureStrip{left:37.35%!important;right:6.4%!important;top:17.5%!important;bottom:17.5%!important;height:auto!important;width:auto!important;padding:0!important;gap:2.1%!important;}
- #inicio #heroFeatureStrip .feature-frame,#inicio #heroFeatureStrip .feature-frame:nth-child(1),#inicio #heroFeatureStrip .feature-frame:nth-child(2),#inicio #heroFeatureStrip .feature-frame:nth-child(3){flex:0 0 31.55%!important;width:31.55%!important;}
-}
-@media(max-width:1050px){#inicio.hero{background-size:cover!important;background-position:center center!important}}
-</style>
-<style id="remove-homepage-feature-posters">
-/* Solicitação: remover completamente os três banners da página inicial */
-#inicio #heroFeatureStrip,#inicio .hero-feature-strip{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
-#inicio.hero{background-position:center center!important}
-#inicio .hero-inner{width:min(720px,90%)!important;max-width:720px!important;flex:0 1 720px!important}
-@media(max-width:1050px){#inicio .hero-inner{width:100%!important;max-width:100%!important;flex:0 0 auto!important}}
-</style>
-
-<style id="showcase-posters-inside-artwork">
-/* Banners como camadas independentes dentro dos três recortes da arte */
-#inicio #heroFeatureStrip,#inicio .hero-feature-strip{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;overflow:hidden!important;z-index:3!important}
-#inicio #heroFeatureStrip:before,#inicio #heroFeatureStrip:after{display:none!important;content:none!important}
-#inicio #heroFeatureStrip .feature-frame,#inicio #heroFeatureStrip .feature-frame:nth-child(1),#inicio #heroFeatureStrip .feature-frame:nth-child(2),#inicio #heroFeatureStrip .feature-frame:nth-child(3){position:absolute!important;display:block!important;overflow:hidden!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;padding:0!important;margin:0!important;transform:none!important;height:auto!important;min-width:0!important;max-height:none!important;flex:none!important;width:auto!important}
-#inicio #heroFeatureStrip .feature-frame:nth-child(1){left:25.7%!important;top:17.2%!important;width:22.1%!important;height:64.2%!important}
-#inicio #heroFeatureStrip .feature-frame:nth-child(2){left:49.1%!important;top:13.5%!important;width:24.4%!important;height:67.5%!important}
-#inicio #heroFeatureStrip .feature-frame:nth-child(3){left:75.2%!important;top:17.2%!important;width:21.7%!important;height:64.2%!important}
-#inicio #heroFeatureStrip .feature-frame img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;opacity:1!important}
-#inicio #heroFeatureStrip .feature-frame span{display:none!important}
-@media(max-width:1050px){#inicio #heroFeatureStrip{display:none!important}}
-</style>
-
-<style id="crisdramaflix-new-pink-cinema-hero">
-/* Nova arte-base rosa. Esta regra substitui os antigos estilos conflitantes da hero. */
-#inicio.hero{position:relative!important;isolation:isolate!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;overflow:hidden!important;min-height:clamp(620px,52vw,790px)!important;padding:110px 4% 70px!important;background-color:#09030b!important;background-image:linear-gradient(90deg,rgba(5,2,8,.94) 0%,rgba(5,2,8,.80) 30%,rgba(5,2,8,.20) 52%,rgba(5,2,8,0) 70%),url('/assets/crisdramaflix_hero.jpg')!important;background-size:100% 100%!important;background-position:center center!important;background-repeat:no-repeat!important}
-#inicio.hero:before,#inicio.hero:after{content:none!important;display:none!important}
+<style id="crisdramaflix-hero-single-source">
+/* Hero reset: remove contradictory legacy hero rules and use one source of styling */
+#inicio.hero{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:clamp(560px,52vw,780px)!important;padding:100px 4% 60px!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;background-color:#080208!important;background-image:url('/assets/crisdramaflix_hero_pink.jpg?hero=clean-1')!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;}
+#inicio.hero:before,#inicio.hero:after,#inicio .hero-inner:after{content:none!important;display:none!important}
 #inicio .hero-inner{position:relative!important;z-index:5!important;width:34%!important;max-width:470px!important;flex:0 0 34%!important;margin:0!important}
-#inicio #heroFeatureStrip{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:absolute!important;z-index:4!important;left:49.2%!important;top:32.5%!important;right:5.1%!important;bottom:25.5%!important;width:auto!important;height:auto!important;transform:none!important;margin:0!important;padding:0!important;gap:2.2%!important;align-items:stretch!important;justify-content:space-between!important;overflow:visible!important;background:transparent!important;border:0!important;filter:none!important}
+#inicio #heroFeatureStrip{display:flex!important;position:absolute!important;z-index:4!important;left:34.8%!important;right:5.5%!important;top:22%!important;bottom:23%!important;width:auto!important;height:auto!important;transform:none!important;margin:0!important;padding:0!important;gap:2.4%!important;align-items:stretch!important;justify-content:space-between!important;overflow:visible!important;background:transparent!important;border:0!important;visibility:visible!important;opacity:1!important}
 #inicio #heroFeatureStrip:before,#inicio #heroFeatureStrip:after{display:none!important;content:none!important}
-#inicio #heroFeatureStrip .feature-frame,#inicio #heroFeatureStrip .feature-frame:nth-child(1),#inicio #heroFeatureStrip .feature-frame:nth-child(2),#inicio #heroFeatureStrip .feature-frame:nth-child(3){display:block!important;position:relative!important;flex:0 0 31.9%!important;width:31.9%!important;height:100%!important;min-width:0!important;max-height:none!important;overflow:hidden!important;margin:0!important;padding:0!important;transform:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+#inicio #heroFeatureStrip .feature-frame{position:relative!important;display:block!important;flex:0 0 31.7%!important;width:31.7%!important;height:100%!important;min-width:0!important;margin:0!important;padding:0!important;transform:none!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:hidden!important}
 #inicio #heroFeatureStrip .feature-frame img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;opacity:1!important}
 #inicio #heroFeatureStrip .feature-frame span{display:none!important}
-@media(max-width:1050px){#inicio.hero{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;min-height:unset!important;padding:100px 4% 35px!important;gap:22px!important;background-size:cover!important;background-position:center!important}#inicio .hero-inner{width:100%!important;max-width:100%!important;flex:0 0 auto!important}#inicio #heroFeatureStrip{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:min(90%,720px)!important;height:clamp(250px,42vw,380px)!important;margin:0 auto!important;gap:2%!important}}
-@media(max-width:560px){#inicio.hero{padding:80px 4% 28px!important}#inicio #heroFeatureStrip{width:100%!important;height:225px!important;gap:1.5%!important}#inicio #heroFeatureStrip .feature-frame{flex-basis:32.8%!important;width:32.8%!important}}
-</style>
-
-<style id="hero-clean-rebuild-pink-2026">
-/* Clean override: use the newly uploaded pink artwork and replace all previous hero/banner positioning patches */
-#inicio.hero{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:clamp(540px,49vw,760px)!important;padding:105px 4% 55px!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;background:#09030b url('/assets/crisdramaflix_hero_pink.jpg') center/100% 100% no-repeat!important}
-#inicio.hero:before,#inicio.hero:after{content:none!important;display:none!important}
-#inicio .hero-inner{position:relative!important;z-index:5!important;width:34%!important;max-width:460px!important;flex:0 0 34%!important;margin:0!important}
-#inicio #heroFeatureStrip{display:flex!important;visibility:visible!important;opacity:1!important;position:absolute!important;z-index:4!important;left:34.8%!important;right:5.5%!important;top:22%!important;bottom:23%!important;height:auto!important;width:auto!important;inset-block:auto!important;transform:none!important;margin:0!important;padding:0!important;gap:2.4%!important;align-items:stretch!important;justify-content:space-between!important;overflow:visible!important;background:transparent!important;border:0!important;filter:none!important;pointer-events:auto!important}
-#inicio #heroFeatureStrip:before,#inicio #heroFeatureStrip:after{display:none!important;content:none!important}
-#inicio #heroFeatureStrip .feature-frame,#inicio #heroFeatureStrip .feature-frame:nth-child(1),#inicio #heroFeatureStrip .feature-frame:nth-child(2),#inicio #heroFeatureStrip .feature-frame:nth-child(3){position:relative!important;display:block!important;flex:0 0 31.7%!important;width:31.7%!important;height:100%!important;min-width:0!important;max-height:none!important;margin:0!important;padding:0!important;transform:none!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:hidden!important}
-#inicio #heroFeatureStrip .feature-frame img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;opacity:1!important;border-radius:0!important}
-#inicio #heroFeatureStrip .feature-frame span{display:none!important}
-@media(max-width:1050px){#inicio.hero{min-height:unset!important;padding:90px 4% 32px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:24px!important;background-size:cover!important;background-position:center!important}#inicio .hero-inner{width:100%!important;max-width:100%!important;flex:0 0 auto!important}#inicio #heroFeatureStrip{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:min(90%,700px)!important;height:clamp(230px,40vw,340px)!important;margin:0 auto!important;gap:2%!important}}
+@media(max-width:1050px){#inicio.hero{min-height:unset!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;padding:90px 4% 32px!important;gap:24px!important;background-size:cover!important;background-position:center!important}#inicio .hero-inner{width:100%!important;max-width:100%!important;flex:0 0 auto!important}#inicio #heroFeatureStrip{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:min(90%,720px)!important;height:clamp(230px,40vw,340px)!important;margin:0 auto!important;gap:2%!important}}
 @media(max-width:560px){#inicio.hero{padding:75px 4% 25px!important}#inicio #heroFeatureStrip{width:100%!important;height:210px!important;gap:1.5%!important}#inicio #heroFeatureStrip .feature-frame{flex-basis:32.8%!important;width:32.8%!important}}
-</style>
-
-<style id="pink-hero-cache-bust-final">
-#inicio.hero{background-image:url('/assets/crisdramaflix_hero_pink.jpg?v=a835b939')!important;background-color:#09030b!important;background-size:100% 100%!important;background-position:center!important;background-repeat:no-repeat!important}
-</style>
-
-<style id="hero-pink-diagnostic-and-reset">
-/* Override all accumulated hero declarations, including legacy golden artwork */
-#inicio.hero{background-image:url('/assets/crisdramaflix_hero_pink.jpg?rev=20261201-4')!important;background-color:#080208!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;min-height:clamp(580px,52vw,780px)!important;display:flex!important;align-items:center!important;flex-direction:row!important;justify-content:flex-start!important;padding:100px 3% 60px!important;}
-#inicio.hero:before,#inicio.hero:after{display:none!important;content:none!important}
-#inicio .hero-inner{width:35%!important;max-width:480px!important;flex:0 0 35%!important;position:relative!important;z-index:5!important}
-#inicio #heroFeatureStrip{position:absolute!important;display:flex!important;left:51%!important;right:7%!important;top:25%!important;bottom:26%!important;width:auto!important;height:auto!important;transform:none!important;margin:0!important;padding:0!important;gap:2.6%!important;background:none!important;border:none!important;box-shadow:none!important;z-index:3!important;overflow:visible!important}
-#inicio #heroFeatureStrip:before,#inicio #heroFeatureStrip:after{display:none!important;content:none!important}
-#inicio #heroFeatureStrip .feature-frame{flex:0 0 31.8%!important;width:31.8%!important;height:100%!important;display:block!important;position:relative!important;margin:0!important;padding:0!important;transform:none!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:hidden!important}
-#inicio #heroFeatureStrip .feature-frame img{width:100%!important;height:100%!important;display:block!important;object-fit:cover!important}
-@media(max-width:1050px){#inicio.hero{display:flex!important;flex-direction:column!important;min-height:unset!important;padding:85px 4% 30px!important;gap:24px!important;background-size:cover!important}#inicio .hero-inner{width:100%!important;max-width:none!important;flex:auto!important}#inicio #heroFeatureStrip{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:min(88%,700px)!important;height:clamp(220px,42vw,330px)!important;margin:0 auto!important}}
-@media(max-width:560px){#inicio #heroFeatureStrip{width:100%!important;height:210px!important}}
 </style>
