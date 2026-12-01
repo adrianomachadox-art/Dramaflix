@@ -455,6 +455,21 @@ header{padding:10px 3.5%;gap:24px;background:#101820!important;border-bottom-col
 #detail .detail-cover{width:100%!important;min-width:0!important;display:flex!important;justify-content:center!important}
 #detail .detail-cover img{max-width:240px!important;width:100%!important;height:auto!important;object-fit:contain!important}
 </style>
+
+<style id="crisdrama-cinema-visual-polish">
+/* Refinamento visual da vitrine cinematográfica, sem elemento de caju */
+#inicio .hero-feature-strip{filter:drop-shadow(0 28px 45px rgba(0,0,0,.8)) drop-shadow(0 0 18px rgba(255,79,163,.12))!important}
+#inicio .hero-feature-strip:before{background:linear-gradient(180deg,#35313a 0%,#17141b 12%,#0b0a0e 35%,#19151c 68%,#37313b 100%)!important;box-shadow:inset 0 0 0 2px #77717b,inset 0 0 0 5px #09080c,0 0 0 1px #aaa3ad55,0 30px 65px #000c!important}
+#inicio .hero-feature-strip:after{background-image:radial-gradient(ellipse 5px 7px at center,#050408 98%,#8a7e89 100%),radial-gradient(ellipse 5px 7px at center,#050408 98%,#8a7e89 100%)!important;background-size:clamp(24px,2.7vw,34px) 22px!important;background-position:top center,bottom center!important;background-repeat:repeat-x!important}
+#inicio .feature-frame{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease!important}
+#inicio .feature-frame:nth-child(1){transform:rotate(-2.8deg) translateY(8px)!important}
+#inicio .feature-frame:nth-child(3){transform:rotate(2.8deg) translateY(8px)!important}
+#inicio .feature-frame:nth-child(2){transform:translateY(-12px)!important}
+#inicio .feature-frame img{filter:saturate(1.06) contrast(1.04)!important}
+#inicio .hero-inner{max-width:600px!important}
+@media(max-width:900px){#inicio .hero-feature-strip{width:min(100%,620px)!important;height:clamp(260px,42vw,390px)!important;box-sizing:border-box!important;filter:drop-shadow(0 18px 32px #000b)!important}#inicio .feature-frame:nth-child(1){transform:rotate(-1.5deg)!important}#inicio .feature-frame:nth-child(3){transform:rotate(1.5deg)!important}#inicio .feature-frame:nth-child(2){transform:translateY(-5px)!important}}
+@media(max-width:520px){#inicio{min-height:unset!important;padding:95px 16px 35px!important}#inicio .hero-feature-strip{width:100%!important;height:250px!important;padding:20px 12px!important;gap:7px!important}#inicio .hero-feature-strip:before{border-width:15px!important;border-radius:14px!important}#inicio .hero-feature-strip:after{inset:4px!important;background-size:23px 18px!important}#inicio .feature-frame{border-radius:6px!important}#inicio .feature-frame span{font-size:11px!important;padding:16px 3px 6px!important}}
+</style>
 </body>
 <style>
 /* Atmosfera cinematográfica decorativa */
