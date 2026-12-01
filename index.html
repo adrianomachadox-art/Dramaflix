@@ -539,6 +539,19 @@ header{padding:10px 3.5%;gap:24px;background:#101820!important;border-bottom-col
 @media(min-width:1051px) and (max-width:1250px){#inicio .hero-inner{width:30%!important;flex-basis:30%!important}#inicio #heroFeatureStrip{width:64vw!important;right:1%!important}}
 @media(max-width:1050px){#inicio #heroFeatureStrip{order:2!important}#inicio .hero-inner{order:1!important}}
 </style>
+
+<style id="crisdrama-wave-filmstrip-structural">
+/* Reestrutura a vitrine em uma película ondulada dourada, mantendo os banners dinâmicos */
+@media(min-width:1051px){
+#inicio.hero{min-height:760px!important;background:#08060a!important;background-image:radial-gradient(ellipse at 78% 28%,rgba(158,77,18,.23),transparent 48%),linear-gradient(90deg,#08060a 0%,#08060a 30%,rgba(8,6,10,.5) 56%,rgba(8,6,10,.12) 100%),url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1800&q=85')!important;background-size:cover!important;background-position:center!important;}
+#inicio #heroFeatureStrip{width:min(66vw,980px)!important;height:min(46vw,600px)!important;min-height:420px!important;right:2%!important;top:50%!important;transform:translateY(-50%) rotate(-1deg)!important;padding:clamp(55px,5vw,78px) clamp(55px,5.5vw,85px)!important;gap:clamp(12px,1.6vw,24px)!important;}
+#inicio #heroFeatureStrip:before{inset:0!important;border:clamp(25px,3vw,42px) solid #c38a2c!important;border-radius:26% 18% 23% 17% / 20% 27% 17% 24%!important;background:linear-gradient(145deg,#6a3909,#e5aa3d 17%,#ffd978 25%,#78450d 40%,#c58a2b 63%,#ffda72 80%,#704009)!important;box-shadow:inset 0 0 0 5px #ffdf87,inset 0 0 0 11px #663707,0 28px 65px #000b,0 0 36px #d9962f66!important;}
+#inicio #heroFeatureStrip:after{inset:7px!important;border-radius:inherit!important;background-image:radial-gradient(ellipse 7px 10px at center,#160c03 98%,#fbd66e 100%),radial-gradient(ellipse 7px 10px at center,#160c03 98%,#fbd66e 100%)!important;background-size:clamp(30px,3vw,43px) 25px!important;background-position:top center,bottom center!important;background-repeat:repeat-x!important;}
+#inicio #heroFeatureStrip .feature-frame{height:91%!important;border:4px solid #dba23d!important;border-radius:18px!important;box-shadow:inset 0 0 0 5px #2b1708,0 0 0 5px #70420d,0 18px 35px #000b!important;}
+#inicio #heroFeatureStrip .feature-frame:nth-child(1){transform:rotate(-5deg) translateY(16px)!important}#inicio #heroFeatureStrip .feature-frame:nth-child(2){height:100%!important;transform:translateY(-10px)!important}#inicio #heroFeatureStrip .feature-frame:nth-child(3){transform:rotate(5deg) translateY(16px)!important}
+}
+@media(max-width:1050px){#inicio #heroFeatureStrip:before{border-radius:22% 17% 22% 17% / 20% 25% 20% 25%!important}#inicio #heroFeatureStrip .feature-frame:nth-child(1){transform:rotate(-3deg)!important}#inicio #heroFeatureStrip .feature-frame:nth-child(3){transform:rotate(3deg)!important}}
+</style>
 </body>
 <style>
 /* Atmosfera cinematográfica decorativa */
