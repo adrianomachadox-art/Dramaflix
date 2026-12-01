@@ -733,3 +733,10 @@ header,main,section,.hero,.footer,.adminbar{position:relative;z-index:1}
 #inicio.hero-art-ready{opacity:1!important;}
 </style>
 <script>document.addEventListener('DOMContentLoaded',()=>{const h=document.getElementById('inicio');if(h){h.classList.add('hero-art-ready');h.style.opacity='1';h.style.visibility='visible';}});</script>
+
+<style id="desktop-mobile-background-final">
+/* Arte desktop e adaptação responsiva: escala proporcional, sem cortar a arte */
+#inicio.hero,#inicio{width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important;background-image:url('/assets/crisdramaflix_background_desktop.webp')!important;background-size:100% 100%!important;background-position:center!important;background-repeat:no-repeat!important;background-color:#080208!important;padding:0!important;margin:0!important;display:block!important;}
+#inicio .hero-inner,#inicio #heroFeatureStrip,#inicio .hero-feature-strip,#inicio .feature-frame,#inicio:before,#inicio:after{display:none!important;}
+@media(max-width:750px){#inicio.hero,#inicio{aspect-ratio:16/9!important;width:100%!important;height:auto!important;min-height:0!important;background-size:100% 100%!important;background-position:center!important;padding:0!important;}}
+</style>
