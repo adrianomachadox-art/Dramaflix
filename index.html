@@ -724,3 +724,12 @@ header,main,section,.hero,.footer,.adminbar{position:relative;z-index:1}
 <script>
 (()=>{const heroReady=()=>{const h=document.querySelector('#inicio.hero');if(!h)return;const img=new Image();img.onload=()=>h.classList.add('hero-art-ready');img.onerror=()=>h.classList.add('hero-art-ready');img.src='/assets/29639b58-1c80-41a5-80e3-b9d9fe8846df%20(1).png';};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',heroReady,{once:true});else heroReady();})();
 </script>
+
+<style id="hero-blank-recovery">
+/* Recuperação: não depender da classe hero nem do script de carregamento */
+#inicio{opacity:1!important;visibility:visible!important;background-color:#080208!important;background-image:url('/assets/29639b58-1c80-41a5-80e3-b9d9fe8846df%20(1).png')!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;min-height:clamp(480px,50vw,850px)!important;}
+#inicio.hero,#inicio section{opacity:1!important;visibility:visible!important;}
+#inicio #heroFeatureStrip,#inicio .hero-feature-strip,#inicio .feature-frame,#inicio .hero-inner{display:none!important;}
+#inicio.hero-art-ready{opacity:1!important;}
+</style>
+<script>document.addEventListener('DOMContentLoaded',()=>{const h=document.getElementById('inicio');if(h){h.classList.add('hero-art-ready');h.style.opacity='1';h.style.visibility='visible';}});</script>
