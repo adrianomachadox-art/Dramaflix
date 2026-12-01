@@ -565,7 +565,19 @@ header{padding:10px 3.5%;gap:24px;background:#101820!important;border-bottom-col
 #detail .whatsapp-btn{display:flex!important;align-items:center!important;justify-content:center!important;min-height:58px!important;height:auto!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:center!important;padding:15px!important;line-height:1.35!important;margin:0!important}
 @media(max-width:1000px){#inicio .hero-feature-strip{padding:30px 18px!important}#inicio .feature-frame:nth-child(1){transform:rotate(-7deg) translateY(10px)!important}#inicio .feature-frame:nth-child(2){transform:translateY(-6px) scale(1.04)!important}#inicio .feature-frame:nth-child(3){transform:rotate(7deg) translateY(10px)!important}}
 </style>
-</body>
+
+<style id="reference-artwork-precise-overlay">
+/* Alinhamento das capas às aberturas da arte fixa de cinema */
+#inicio.hero{min-height:clamp(650px,55vw,900px)!important;padding:clamp(42px,6vw,80px) 4%!important;background-position:center center!important;background-size:cover!important;display:flex!important;align-items:center!important;overflow:hidden!important}
+#inicio .hero-inner{width:30%!important;max-width:440px!important;flex:0 0 30%!important;z-index:5!important}
+#inicio #heroFeatureStrip{position:absolute!important;left:29.3%!important;right:4.4%!important;top:19.2%!important;bottom:21.5%!important;width:auto!important;height:auto!important;min-height:0!important;transform:none!important;padding:0!important;margin:0!important;display:flex!important;align-items:stretch!important;gap:2.2%!important;opacity:1!important;filter:none!important;overflow:visible!important;background:transparent!important;z-index:4!important}
+#inicio #heroFeatureStrip:before,#inicio #heroFeatureStrip:after{display:none!important;content:none!important}
+#inicio #heroFeatureStrip .feature-frame,#inicio #heroFeatureStrip .feature-frame:nth-child(1),#inicio #heroFeatureStrip .feature-frame:nth-child(2),#inicio #heroFeatureStrip .feature-frame:nth-child(3){flex:0 0 31.8%!important;width:31.8%!important;height:100%!important;min-width:0!important;max-height:none!important;margin:0!important;padding:0!important;transform:none!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:hidden!important}
+#inicio #heroFeatureStrip .feature-frame img{width:100%!important;height:100%!important;object-fit:fill!important;display:block!important;opacity:1!important}
+#inicio #heroFeatureStrip .feature-frame span{display:none!important}
+@media(max-width:1050px){#inicio.hero{min-height:unset!important;padding:42px 4% 32px!important;display:flex!important;flex-direction:column!important;background-size:cover!important;background-position:center!important;gap:20px!important}#inicio .hero-inner{width:100%!important;max-width:100%!important;flex:0 0 auto!important}#inicio #heroFeatureStrip{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:100%!important;height:clamp(260px,46vw,430px)!important;margin:0 auto!important;gap:2%!important}}
+@media(max-width:560px){#inicio.hero{padding:35px 4% 26px!important}#inicio #heroFeatureStrip{height:230px!important;gap:1.5%!important}#inicio #heroFeatureStrip .feature-frame{flex-basis:32.8%!important;width:32.8%!important}}
+</style></body>
 <style>
 /* Atmosfera cinematográfica decorativa */
 body{background-color:#08070b;background-image:radial-gradient(ellipse at 8% 8%,rgba(255,76,164,.19),transparent 24%),radial-gradient(ellipse at 92% 20%,rgba(130,40,115,.15),transparent 26%),radial-gradient(ellipse at 50% 55%,rgba(255,255,255,.025),transparent 50%),linear-gradient(180deg,#08070b,#100b13 45%,#07070a 100%)}
