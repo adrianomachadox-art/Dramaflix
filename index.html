@@ -830,3 +830,53 @@ header .search{flex:0 1 240px!important;min-width:150px!important;margin-left:0!
  #inicio #pinkFilmStage{box-shadow:0 18px 42px rgba(0,0,0,.6),0 0 34px rgba(255,20,120,.14)!important}
 }
 </style>
+
+<style id="cinema-luxe-finish-v2">
+#inicio.hero{
+ isolation:isolate!important;position:relative!important;overflow:hidden!important;
+ background:
+ radial-gradient(ellipse at 72% 42%,rgba(255,28,130,.24),transparent 34%),
+ radial-gradient(ellipse at 50% -8%,rgba(255,184,213,.16),transparent 30%),
+ linear-gradient(180deg,#10070d 0%,#190913 58%,#08070a 100%)!important;
+}
+#inicio.hero:before{
+ content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;
+ background:
+ linear-gradient(105deg,transparent 30%,rgba(255,185,220,.10) 42%,transparent 52%),
+ linear-gradient(75deg,transparent 53%,rgba(255,185,220,.09) 64%,transparent 75%),
+ radial-gradient(ellipse at 50% 0%,rgba(255,235,245,.15),transparent 28%),
+ linear-gradient(90deg,rgba(55,4,24,.9),transparent 10%,transparent 90%,rgba(55,4,24,.9))!important;
+}
+#inicio.hero:after{
+ content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:1!important;pointer-events:none!important;
+ background:
+ repeating-linear-gradient(90deg,rgba(116,0,42,.42) 0 8px,rgba(255,30,105,.14) 8px 13px,rgba(35,0,15,.35) 13px 24px),
+ linear-gradient(90deg,#270612 0%,transparent 10%,transparent 90%,#270612 100%)!important;
+ clip-path:polygon(0 0,5% 0,8% 25%,7% 70%,12% 100%,0 100%,0 0,100% 0,100% 100%,88% 100%,93% 70%,92% 25%,95% 0)!important;
+ opacity:.52!important;
+}
+#inicio .hero-inner{z-index:3!important}
+#inicio #pinkFilmStage{
+ z-index:3!important;position:relative!important;padding:34px 22px!important;
+ border:1px solid rgba(255,145,193,.48)!important;border-radius:24px!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,20,120,.09) 48%,rgba(0,0,0,.34))!important;
+ box-shadow:0 28px 65px rgba(0,0,0,.65),0 0 52px rgba(255,20,120,.20),inset 0 1px 0 rgba(255,255,255,.2)!important;
+}
+#inicio #pinkFilmStage:before,#inicio #pinkFilmStage:after{
+ content:""!important;display:block!important;position:absolute!important;left:-1.5%!important;right:-1.5%!important;height:19px!important;border-radius:8px!important;
+ background:repeating-linear-gradient(90deg,#07060a 0 13px,#ff8bbb 13px 15px,#10070d 15px 27px)!important;
+ border:1px solid rgba(255,169,207,.85)!important;box-shadow:0 0 18px rgba(255,20,120,.55),inset 0 1px 3px rgba(255,255,255,.28)!important;z-index:4!important;pointer-events:none!important;
+}
+#inicio #pinkFilmStage:before{top:6px!important}
+#inicio #pinkFilmStage:after{bottom:6px!important}
+#inicio #pinkFilmWindows{position:relative!important;z-index:2!important;gap:clamp(8px,1.3vw,18px)!important}
+#inicio .pink-window{border:1px solid rgba(255,220,238,.82)!important;border-radius:15px!important;box-shadow:0 20px 42px rgba(0,0,0,.72),0 0 0 4px rgba(255,40,140,.13),0 0 30px rgba(255,35,140,.30)!important}
+#inicio .pink-window:nth-child(2){transform:translateY(-15px)!important}
+@media(max-width:760px){
+ #inicio.hero:after{opacity:.28!important}
+ #inicio #pinkFilmStage{padding:26px 12px!important;border-radius:17px!important}
+ #inicio #pinkFilmStage:before,#inicio #pinkFilmStage:after{height:14px!important}
+ #inicio .pink-window{border-radius:10px!important}
+ #inicio .pink-window:nth-child(2){transform:translateY(-8px)!important}
+}
+</style>
