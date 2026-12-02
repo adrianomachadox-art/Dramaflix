@@ -652,10 +652,26 @@ header{padding:10px 3.5%;gap:24px;background:#101820!important;border-bottom-col
 #inicio.hero:before,#inicio.hero:after,#inicio .hero-inner:after{display:none!important;content:none!important;}
 </style>
 
-<style id="crisdramaflix-new-static-hero">
-/* Arte estática atual da homepage, sem botões */
-#inicio.hero{background-image:url('/assets/crisdramaflix_hero_clean.png')!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;min-height:clamp(500px,50vw,780px)!important;padding:0!important;}
-#inicio .hero-inner,#inicio #heroFeatureStrip,#inicio .hero-feature-strip,#inicio:before,#inicio:after{display:none!important;visibility:hidden!important;}
+
+
+<style id="final-hero-visibility-fix">
+/* Remove o antigo modo de arte estática que escondia todo o conteúdo */
+#inicio.hero{background-color:#09070d!important;background-image:radial-gradient(ellipse at 78% 48%,rgba(210,20,115,.22),transparent 42%),linear-gradient(110deg,#09070d 0%,#130914 58%,#08070b 100%)!important;background-size:cover!important;background-position:center!important;min-height:clamp(570px,48vw,740px)!important;display:grid!important;grid-template-columns:minmax(320px,.78fr) minmax(0,1.22fr)!important;grid-template-areas:"copy posters"!important;align-items:center!important;gap:clamp(24px,4vw,64px)!important;padding:clamp(46px,6vw,82px) clamp(22px,5vw,76px)!important;overflow:hidden!important}
+#inicio.hero:before,#inicio.hero:after{display:none!important;content:none!important}
+#inicio .hero-inner{grid-area:copy!important;display:flex!important;visibility:visible!important;opacity:1!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:16px!important;position:relative!important;inset:auto!important;z-index:5!important;width:100%!important;max-width:560px!important;flex:none!important;margin:0!important;padding:0!important;color:#fff!important}
+#inicio .hero-inner>*{visibility:visible!important;opacity:1!important}
+#inicio .hero-brand{display:flex!important;color:#fff!important;font-family:Outfit,Arial,sans-serif!important;font-size:clamp(24px,2.4vw,34px)!important;font-weight:800!important;margin:0 0 12px!important}
+#inicio .eyebrow{display:block!important;color:#ff72b9!important}
+#inicio .hero-inner h1{display:block!important;color:#fff!important;font-family:Outfit,Arial,sans-serif!important;font-size:clamp(40px,4.6vw,66px)!important;line-height:1.02!important;letter-spacing:-2px!important;margin:0!important}
+#inicio .hero-inner h1 span{color:#ff3b9d!important}
+#inicio .hero-inner>p{display:block!important;color:#d4d0d8!important;font-size:clamp(15px,1.25vw,18px)!important;line-height:1.65!important;max-width:470px!important;margin:0!important}
+#inicio .hero-cta{display:inline-flex!important;visibility:visible!important;opacity:1!important;margin-top:10px!important;background:#f51b86!important;color:#fff!important}
+#inicio #pinkFilmStage{grid-area:posters!important;display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;inset:auto!important;transform:none!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:1.55/1!important;margin:0!important;padding:0!important;z-index:2!important;background:radial-gradient(ellipse at 50% 50%,rgba(255,35,145,.2),transparent 68%)!important;overflow:visible!important}
+#inicio #pinkFilmWindows{position:absolute!important;inset:5% 1%!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(8px,1.2vw,18px)!important;align-items:center!important}
+#inicio #pinkFilmWindows .pink-window{display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:2/3!important;overflow:hidden!important;border-radius:14px!important;border:1px solid #ffffff38!important;box-shadow:0 18px 38px #000b,0 0 22px #f51b8630!important}
+#inicio #pinkFilmWindows .pink-window:nth-child(2){transform:translateY(-18px)!important}
+#inicio #pinkFilmWindows .pink-window img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+@media(max-width:760px){#inicio.hero{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:30px!important;min-height:0!important;padding:42px 18px 34px!important}#inicio .hero-inner{width:100%!important;max-width:650px!important}#inicio #pinkFilmStage{width:100%!important;aspect-ratio:1.5/1!important}#inicio #pinkFilmWindows{gap:8px!important}#inicio #pinkFilmWindows .pink-window{border-radius:9px!important}#inicio #pinkFilmWindows .pink-window:nth-child(2){transform:translateY(-9px)!important}}
 </style>
 </body>
 <style>
