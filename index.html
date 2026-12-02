@@ -708,3 +708,14 @@ header .search{flex:0 1 240px!important;min-width:150px!important;margin-left:0!
 @media(max-width:850px){header{gap:10px!important}header nav{order:3;width:100%;flex:1 0 100%!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;}header nav a{padding:8px 5px!important;min-height:38px!important;}header .search{flex:1 1 100%!important;order:4!important;}}
 @media(max-width:480px){header nav{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
 </style>
+<style id="nav-redesign-hard-override">
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap');
+body>header,header{height:auto!important;min-height:76px!important;padding:10px 22px!important;display:grid!important;grid-template-columns:auto minmax(0,1fr) minmax(180px,250px)!important;align-items:center!important;column-gap:24px!important;background:#0c1118!important;}
+header .logo{font-family:'Manrope',sans-serif!important;font-size:clamp(20px,2vw,26px)!important;letter-spacing:-.7px!important;white-space:nowrap!important;}
+header nav{width:100%!important;display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr))!important;align-items:center!important;justify-items:stretch!important;gap:4px!important;}
+header nav a{font-family:'Manrope',sans-serif!important;font-size:13px!important;font-weight:700!important;line-height:1.2!important;letter-spacing:.1px!important;text-align:center!important;padding:12px 4px!important;min-height:46px!important;display:flex!important;align-items:center!important;justify-content:center!important;border-radius:9px!important;border:1px solid transparent!important;color:#e9edf3!important;text-decoration:none!important;cursor:pointer!important;transition:all .18s ease!important;}
+header nav a:hover,header nav a:focus-visible{color:#ff4fa3!important;background:#ff4fa312!important;border-color:#ff4fa355!important;outline:none!important;}
+header .search{width:100%!important;min-width:0!important;margin:0!important;}
+@media(max-width:1000px){header{grid-template-columns:auto minmax(0,1fr)!important;row-gap:8px!important;}header nav{grid-column:1/-1!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;}header .search{grid-column:1/-1!important;}}
+@media(max-width:500px){header{padding:10px 12px!important;}header nav{grid-template-columns:repeat(2,minmax(0,1fr))!important;}header nav a{min-height:40px!important;}}
+</style>
