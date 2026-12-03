@@ -1156,3 +1156,17 @@ body #inicio.hero:before,body #inicio.hero:after{display:none!important;content:
   #inicio.hero:before{right:-8%!important;top:20%!important;width:220px!important;height:220px!important}
 }
 </style>
+
+<style id="crisdrama-hero-no-text-final">
+/* Remove também todos os nomes e textos do destaque inicial */
+#inicio.hero .hero-inner{display:none!important}
+#inicio.hero{
+  min-height:clamp(300px,28vw,420px)!important;
+  padding:0!important;
+  background:
+    radial-gradient(ellipse at 78% 70%,rgba(220,24,120,.42),transparent 45%),
+    radial-gradient(ellipse at 18% 18%,rgba(112,35,105,.24),transparent 42%),
+    linear-gradient(125deg,#100912 0%,#211020 55%,#3a092b 100%)!important;
+}
+#inicio.hero:before,#inicio.hero:after{display:none!important;content:none!important}
+</style>
