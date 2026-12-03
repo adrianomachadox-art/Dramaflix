@@ -934,3 +934,43 @@ header{
 @media(max-width:1050px){#inicio.hero{min-height:560px!important}#pinkFilmStage{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}#pinkFilmStage .hero-clean-bg{object-position:58% center!important}}
 @media(max-width:560px){#inicio.hero{min-height:620px!important}#pinkFilmStage .hero-clean-bg{object-position:62% center!important;opacity:.78}#inicio.hero:before{background:linear-gradient(90deg,rgba(12,3,13,.72),rgba(12,3,13,.30) 70%,rgba(12,3,13,.12))!important}}
 </style>
+
+<style id="crisdrama-hero-proportional-final">
+/* Mantém o banner 16:9 sem esmagar nem mostrar apenas um fragmento */
+#inicio.hero{
+  min-height:clamp(560px,56.25vw,760px)!important;
+  height:auto!important;
+  padding-top:clamp(48px,6vw,86px)!important;
+  padding-bottom:clamp(48px,6vw,86px)!important;
+}
+#pinkFilmStage{
+  position:absolute!important;inset:0!important;
+  width:100%!important;height:100%!important;
+  right:0!important;top:0!important;transform:none!important;
+  aspect-ratio:auto!important;max-width:none!important;
+}
+#pinkFilmStage .hero-clean-bg{
+  width:100%!important;height:100%!important;
+  display:block!important;object-fit:cover!important;
+  object-position:center center!important;
+}
+#inicio.hero:before{
+  background:linear-gradient(90deg,rgba(13,5,15,.56) 0%,rgba(13,5,15,.38) 28%,rgba(13,5,15,.12) 48%,rgba(13,5,15,0) 72%)!important;
+}
+#inicio .hero-inner{
+  width:min(39%,500px)!important;max-width:500px!important;
+  flex:0 0 39%!important;
+}
+@media(max-width:1050px){
+  #inicio.hero{min-height:clamp(540px,72vw,680px)!important}
+  #pinkFilmStage{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+  #pinkFilmStage .hero-clean-bg{object-position:58% center!important}
+  #inicio .hero-inner{width:min(52%,520px)!important;flex:0 0 52%!important}
+}
+@media(max-width:650px){
+  #inicio.hero{min-height:640px!important;padding:78px 20px 42px!important}
+  #pinkFilmStage .hero-clean-bg{object-position:64% center!important;opacity:.7!important}
+  #inicio.hero:before{background:linear-gradient(90deg,rgba(13,5,15,.78),rgba(13,5,15,.42) 70%,rgba(13,5,15,.2))!important}
+  #inicio .hero-inner{width:100%!important;max-width:100%!important;flex:auto!important}
+}
+</style>
