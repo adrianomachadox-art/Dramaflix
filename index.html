@@ -922,3 +922,15 @@ header{
 }
 </style>
 
+
+<style id="crisdrama-single-hero-image">
+/* Banner único do topo: substitui as três capas individuais pela arte 16:9 */
+#inicio.hero{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+#pinkFilmStage{position:absolute!important;inset:0!important;right:0!important;top:0!important;width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important;transform:none!important;margin:0!important;z-index:0!important;pointer-events:none!important}
+#pinkFilmStage .hero-clean-bg{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center center!important}
+#inicio.hero:before{content:""!important;position:absolute!important;inset:0!important;z-index:1!important;background:linear-gradient(90deg,rgba(12,3,13,.48) 0%,rgba(12,3,13,.22) 34%,rgba(12,3,13,.03) 62%,transparent 100%)!important;pointer-events:none!important}
+#inicio .hero-inner{position:relative!important;z-index:5!important}
+#inicio .hero-rotation-label,#inicio .hero-feature-synopsis,#inicio .hero-feature-detail-btn,#inicio .hero-rotation-dots,#inicio .hero-rotation-arrows{display:none!important}
+@media(max-width:1050px){#inicio.hero{min-height:560px!important}#pinkFilmStage{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}#pinkFilmStage .hero-clean-bg{object-position:58% center!important}}
+@media(max-width:560px){#inicio.hero{min-height:620px!important}#pinkFilmStage .hero-clean-bg{object-position:62% center!important;opacity:.78}#inicio.hero:before{background:linear-gradient(90deg,rgba(12,3,13,.72),rgba(12,3,13,.30) 70%,rgba(12,3,13,.12))!important}}
+</style>
