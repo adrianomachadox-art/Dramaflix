@@ -1003,3 +1003,52 @@ header{
   #pinkFilmStage .hero-clean-bg{width:100%!important;height:auto!important;object-fit:contain!important}
 }
 </style>
+
+<style id="crisdrama-hero-full-bleed">
+/* Banner full-bleed: atravessa a viewport inteira, de uma ponta à outra */
+#inicio.hero{
+  display:block!important;
+  position:relative!important;
+  width:100vw!important;
+  max-width:100vw!important;
+  min-width:100vw!important;
+  margin-left:calc(50% - 50vw)!important;
+  margin-right:calc(50% - 50vw)!important;
+  padding:0!important;
+  height:auto!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+  border-radius:0!important;
+}
+#inicio #pinkFilmStage{
+  display:block!important;
+  position:relative!important;
+  inset:auto!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  height:auto!important;
+  aspect-ratio:auto!important;
+  margin:0!important;
+  padding:0!important;
+  transform:none!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+#inicio #pinkFilmStage .hero-clean-bg{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:100%!important;
+  height:auto!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+}
+#inicio .hero-inner{display:none!important}
+#inicio.hero:before,#inicio.hero:after{display:none!important;content:none!important}
+@media(max-width:650px){
+  #inicio.hero,#inicio #pinkFilmStage{width:100vw!important;max-width:100vw!important;min-width:100vw!important}
+  #inicio #pinkFilmStage .hero-clean-bg{width:100%!important;min-width:100%!important;height:auto!important}
+}
+</style>
