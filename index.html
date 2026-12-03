@@ -915,3 +915,52 @@ html body section#inicio.hero .crisdrama-hero-tagline{
  html body section#inicio.hero .crisdrama-hero-tagline{font-size:10px!important}
 }
 </style>
+
+<style id="crisdrama-hero-copy-fill-marked-area">
+/* Ocupa a área delimitada na marcação azul, sem invadir a arte à direita */
+html body section#inicio.hero>.crisdrama-hero-copy{
+ left:3.8%!important;top:50%!important;transform:translateY(-50%)!important;
+ width:52%!important;max-width:660px!important;min-width:0!important;
+ gap:clamp(15px,1.55vw,23px)!important;
+}
+html body section#inicio.hero .crisdrama-hero-eyebrow{
+ font-size:clamp(12px,1.05vw,15px)!important;
+ letter-spacing:.34em!important;
+}
+html body section#inicio.hero .crisdrama-hero-copy h1{
+ width:100%!important;max-width:650px!important;
+ font-size:clamp(46px,5.15vw,72px)!important;
+ line-height:1.02!important;letter-spacing:-2.2px!important;
+}
+html body section#inicio.hero .crisdrama-hero-copy p{
+ max-width:620px!important;font-size:clamp(16px,1.45vw,20px)!important;
+ line-height:1.55!important;
+}
+html body section#inicio.hero .crisdrama-hero-tagline{
+ font-size:clamp(15px,1.25vw,18px)!important;
+}
+html body section#inicio.hero .crisdrama-hero-primary,
+html body section#inicio.hero .crisdrama-hero-secondary{
+ padding:14px 24px!important;font-size:clamp(14px,1.1vw,16px)!important;
+ border-radius:10px!important;
+}
+@media(max-width:700px){
+ html body section#inicio.hero>.crisdrama-hero-copy{
+  left:3.5%!important;top:48%!important;width:47%!important;gap:8px!important;
+ }
+ html body section#inicio.hero .crisdrama-hero-eyebrow{
+  font-size:clamp(8px,1.5vw,10px)!important;letter-spacing:.16em!important;
+ }
+ html body section#inicio.hero .crisdrama-hero-copy h1{
+  font-size:clamp(23px,5.2vw,36px)!important;letter-spacing:-.8px!important;
+ }
+ html body section#inicio.hero .crisdrama-hero-copy p{
+  font-size:clamp(10px,2.1vw,13px)!important;line-height:1.35!important;
+ }
+ html body section#inicio.hero .crisdrama-hero-tagline{font-size:10px!important}
+ html body section#inicio.hero .crisdrama-hero-primary,
+ html body section#inicio.hero .crisdrama-hero-secondary{
+  padding:8px 11px!important;font-size:10px!important;
+ }
+}
+</style>
