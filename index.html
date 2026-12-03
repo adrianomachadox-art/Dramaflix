@@ -881,3 +881,37 @@ html body section#inicio.hero::after{
 html body section#inicio.hero>img.crisdrama-full-banner{z-index:1!important}
 html body section#inicio.hero>.crisdrama-hero-copy{z-index:5!important}
 </style>
+
+<style id="crisdrama-hero-copy-larger">
+/* Amplia a chamada para ocupar melhor o espaço livre à esquerda */
+html body section#inicio.hero>.crisdrama-hero-copy{
+ left:5%!important;width:43%!important;max-width:590px!important;
+ gap:clamp(12px,1.35vw,20px)!important;
+}
+html body section#inicio.hero .crisdrama-hero-eyebrow{
+ font-size:clamp(10px,.95vw,14px)!important;letter-spacing:.32em!important;
+}
+html body section#inicio.hero .crisdrama-hero-copy h1{
+ max-width:590px!important;font-size:clamp(38px,4.35vw,66px)!important;
+ line-height:1.02!important;letter-spacing:-1.9px!important;
+}
+html body section#inicio.hero .crisdrama-hero-copy p{
+ max-width:550px!important;font-size:clamp(14px,1.35vw,19px)!important;line-height:1.5!important;
+}
+html body section#inicio.hero .crisdrama-hero-primary,
+html body section#inicio.hero .crisdrama-hero-secondary{
+ padding:13px 21px!important;font-size:clamp(12px,1vw,15px)!important;border-radius:9px!important;
+}
+html body section#inicio.hero .crisdrama-hero-tagline{
+ font-size:clamp(13px,1.15vw,17px)!important;
+}
+@media(max-width:700px){
+ html body section#inicio.hero>.crisdrama-hero-copy{left:4%!important;width:43%!important;gap:7px!important}
+ html body section#inicio.hero .crisdrama-hero-eyebrow{font-size:8px!important;letter-spacing:.14em!important}
+ html body section#inicio.hero .crisdrama-hero-copy h1{font-size:clamp(21px,4.8vw,34px)!important;letter-spacing:-.7px!important}
+ html body section#inicio.hero .crisdrama-hero-copy p{font-size:clamp(10px,2vw,13px)!important;line-height:1.35!important}
+ html body section#inicio.hero .crisdrama-hero-primary,
+ html body section#inicio.hero .crisdrama-hero-secondary{padding:8px 11px!important;font-size:10px!important}
+ html body section#inicio.hero .crisdrama-hero-tagline{font-size:10px!important}
+}
+</style>
