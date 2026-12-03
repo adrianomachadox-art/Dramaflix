@@ -255,7 +255,7 @@ async function sync(){if(!connected){try{await account.get();connected=true}catc
  for(const m of (window.movies||[])){const data=toRow(m);const title=(data.titulo||'').trim().toLocaleLowerCase();if(!title)continue;if(seen.has(title)){continue;}seen.add(title);const match=existing.find(r=>((r.data||r).titulo||'').trim().toLocaleLowerCase()===title);if(match){await db.updateRow({databaseId:cfg.db,tableId:cfg.table,rowId:match.$id,data});updated++;}else{await db.createRow({databaseId:cfg.db,tableId:cfg.table,rowId:ID.unique(),data});created++;}}
  notify(`Sincronização concluída. ${created} novos item(ns), ${updated} atualização(ões). Itens remotos não correspondentes não foram apagados.`);
  }catch(e){notify('Falha na sincronização. Confirme as permissões da tabela catalogo e o schema.\n'+(e.message||e));}}
-async function loadRemote(){window.dramaflixRemoteAttempted=true;try{const r=await listRemote();window.movies=(r.rows||[]).map(mapRow);window.dramaflixRemoteLoaded=true;if(typeof window.render==='function')window.render();document.body.classList.remove('catalog-loading');}catch(e){window.dramaflixRemoteLoaded=false;window.movies=[];if(typeof window.render==='function')window.render();document.body.classList.remove('catalog-loading');console.error('Não foi possível carregar o catálogo atual do Appwrite. O cache antigo não será exibido.',e);} }
+async function loadRemote(){window.dramaflixRemoteAttempted=true;try{const r=await listRemote();window.movies=(r.rows||[]).map(mapRow);window.dramaflixRemoteLoaded=true;if(typeof window.render==='function')window.render();}catch(e){window.dramaflixRemoteLoaded=false;window.movies=[];if(typeof window.render==='function')window.render();console.error('Não foi possível carregar o catálogo atual do Appwrite. O cache antigo não será exibido.',e);} }
 const bar=document.getElementById('adminbar');if(bar){const ensureBridgeButtons=()=>{if(!document.getElementById('dfAppwriteLogin')){const b=document.createElement('button');b.className='btn secondary';b.id='dfAppwriteLogin';b.textContent='Conectar Appwrite';b.onclick=login;bar.appendChild(b);}if(!document.getElementById('dfAppwriteSync')){const b=document.createElement('button');b.className='btn secondary';b.id='dfAppwriteSync';b.textContent='Sincronizar catálogo';b.onclick=sync;bar.appendChild(b);}};ensureBridgeButtons();setTimeout(ensureBridgeButtons,500);}
 await loadRemote();
 // Configurações compartilhadas: Mais Assistidos e WhatsApp via tabela configuracoes.
@@ -275,8 +275,11 @@ async function persistBannerFile(index,file){if(!file)return;try{await account.g
 heroKeys.forEach((key,i)=>{const input=document.getElementById('heroImgInput'+(i+1));if(input)input.addEventListener('change',e=>{const file=e.target.files?.[0];if(file)persistBannerFile(i,file);input.value=''})});
 await loadBannerRefs();
 await loadSharedConfig();
+// Só liberar as fileiras depois de carregar também a seleção compartilhada de Mais assistidos.
+document.body.classList.remove('catalog-loading');
 
-}catch(dfBootErr){window.__dfBootErrors=window.__dfBootErrors||[];window.__dfBootErrors.push('Inicialização Appwrite: '+(dfBootErr&&dfBootErr.message?dfBootErr.message:String(dfBootErr)));window.dramaflixBridgeError=dfBootErr;window.dispatchEvent(new Event('dramaflix-bridge-error'));console.error('Dramaflix Appwrite bootstrap failed',dfBootErr);}
+}catch(dfBootErr){
+document.body.classList.remove('catalog-loading');window.__dfBootErrors=window.__dfBootErrors||[];window.__dfBootErrors.push('Inicialização Appwrite: '+(dfBootErr&&dfBootErr.message?dfBootErr.message:String(dfBootErr)));window.dramaflixBridgeError=dfBootErr;window.dispatchEvent(new Event('dramaflix-bridge-error'));console.error('Dramaflix Appwrite bootstrap failed',dfBootErr);}
 </script>
 <script>
 // Ferramentas de contingência: exportar/importar catálogo local em JSON.
