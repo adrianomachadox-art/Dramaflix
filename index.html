@@ -1989,3 +1989,126 @@ html body input:focus,
 html body textarea:focus,
 html body select:focus{border-color:#b18aff!important;outline-color:#b18aff!important}
 </style>
+
+<style id="crisdrama-header-inline-and-lilac-typography">
+/* Menu e pesquisa alinhados na mesma faixa, sem esconder categorias */
+html body>header{
+ display:grid!important;
+ grid-template-columns:auto minmax(0,1fr) minmax(190px,270px) auto!important;
+ grid-template-areas:"brand navigation search settings"!important;
+ align-items:center!important;
+ column-gap:clamp(10px,1.5vw,22px)!important;
+ row-gap:0!important;
+ min-height:72px!important;
+ height:auto!important;
+ padding:10px clamp(14px,2.5vw,36px)!important;
+}
+html body>header .logo{grid-area:brand!important;min-width:0!important}
+html body>header nav{
+ grid-area:navigation!important;
+ display:flex!important;
+ align-items:center!important;
+ align-self:center!important;
+ width:100%!important;
+ min-width:0!important;
+ flex-wrap:nowrap!important;
+ gap:clamp(9px,1.25vw,18px)!important;
+ overflow-x:auto!important;
+ overflow-y:hidden!important;
+ padding:8px 0!important;
+ margin:0!important;
+ scrollbar-width:none!important;
+}
+html body>header nav::-webkit-scrollbar{display:none!important}
+html body>header nav a{
+ flex:0 0 auto!important;
+ white-space:nowrap!important;
+ font-size:clamp(10px,.88vw,12px)!important;
+ color:#d8c7f3!important;
+}
+html body>header .search{
+ grid-area:search!important;
+ align-self:center!important;
+ justify-self:stretch!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:none!important;
+ height:40px!important;
+ margin:0!important;
+ transform:translateY(0)!important;
+ border:1px solid #7656a5!important;
+ border-radius:10px!important;
+ background:#21182f!important;
+}
+html body>header #settingsBtn{grid-area:settings!important;white-space:nowrap!important}
+@media(max-width:1050px){
+ html body>header{
+  grid-template-columns:auto minmax(0,1fr) minmax(160px,220px)!important;
+  grid-template-areas:"brand navigation search"!important;
+  column-gap:10px!important;
+  padding-inline:12px!important;
+ }
+ html body>header #settingsBtn{display:none!important}
+ html body>header nav{gap:10px!important}
+ html body>header nav a{font-size:10px!important}
+}
+@media(max-width:700px){
+ html body>header{
+  grid-template-columns:minmax(0,1fr) minmax(130px,.9fr)!important;
+  grid-template-areas:"brand search" "navigation navigation"!important;
+  row-gap:7px!important;
+  padding:9px 12px!important;
+ }
+ html body>header nav{padding:3px 0!important;gap:15px!important}
+ html body>header .search{height:36px!important}
+}
+/* Tipografia com identidade lilás, roxa e violeta em todo o catálogo */
+html body{color:#e9e0f7!important}
+html body header nav a{color:#d8c7f3!important}
+html body header nav a:hover,
+html body header nav a:focus-visible{color:#eadcff!important}
+html body .section-head h2,
+html body .section h2,
+html body h1,
+html body h2{color:#d9c2ff!important}
+html body .movie h3,
+html body .movie h3 a,
+html body .hero-feature-title,
+html body .hero h1{
+ color:#eadfff!important;
+}
+html body .movie .meta,
+html body .movie .card-category,
+html body .movie .alt-title,
+html body .duration-detail,
+html body .section-head a,
+html body .section p{
+ color:#bba9d6!important;
+}
+html body .movie .language-badge{
+ color:#eadcff!important;
+ background:#2b1d40!important;
+ border-color:#896bb5!important;
+}
+html body .movie .status-badge.complete{
+ color:#d8c6ff!important;
+ border-color:#72559a!important;
+ background:#21182f!important;
+}
+html body .movie .status-badge.ongoing{
+ color:#e2caff!important;
+ border-color:#8a65b8!important;
+ background:#2b1e3c!important;
+}
+html body .filters .filter,
+html body #categoryFilters .filter{
+ color:#d4c2ec!important;
+}
+html body .filters .filter.active,
+html body #categoryFilters .filter.active{
+ color:#fff!important;
+}
+html body .hero-feature-synopsis,
+html body .hero p{color:#e0d4f0!important}
+html body .footer{color:#a995c4!important}
+</style>
