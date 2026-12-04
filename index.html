@@ -1427,39 +1427,38 @@ html body #inicio.prime-feature-hero *{box-sizing:border-box!important}
   document.getElementById('featuredImagePreview').style.backgroundImage=config.imageUrl?'url("'+String(config.imageUrl).replace(/["\\]/g,'')+'")':'none';
   modal.hidden=false;modal.classList.add('show');modal.style.cssText+=';display:flex!important;visibility:visible!important;opacity:1!important;z-index:2147483000!important;position:fixed!important;inset:0!important;pointer-events:auto!important';
   document.body.appendChild(modal);
+  const saveButton=document.getElementById('saveFeaturedHeroBtn');
+  if(!saveButton)throw new Error('Botão Salvar destaque não encontrado dentro da janela.');
+  saveButton.type='button';
+  saveButton.disabled=false;
+  saveButton.style.pointerEvents='auto';
+  saveButton.onclick=async function(event){
+   event.preventDefault();
+   event.stopPropagation();
+   if(saveButton.dataset.busy==='1')return false;
+   saveButton.dataset.busy='1';
+   const oldText=saveButton.textContent;
+   saveButton.disabled=true;
+   saveButton.textContent='Salvando...';
+   try{
+    if(typeof window.saveFeaturedHero!=='function')throw new Error('A rotina de salvamento não foi carregada.');
+    await window.saveFeaturedHero();
+   }catch(error){
+    console.error('Falha ao salvar destaque:',error);
+    alert('Não foi possível salvar: '+(error&&error.message?error.message:String(error)));
+   }finally{
+    saveButton.disabled=false;
+    saveButton.dataset.busy='0';
+    saveButton.textContent=oldText;
+   }
+   return false;
+  };
  }catch(err){console.error('Erro ao abrir editor do destaque:',err);alert('Erro ao abrir o editor: '+(err.message||err));}};
  window.closeFeaturedHeroEditor=()=>{const modal=el('featuredHeroModal');if(modal){modal.classList.remove('show');modal.style.display='none';modal.removeAttribute('aria-modal')}};
  window.clearFeaturedHeroImage=()=>{pendingFile=null;removeImage=true;el('featuredImageInput').value='';el('featuredImagePreview').style.backgroundImage='none'};
  el('featuredImageInput').addEventListener('change',e=>{pendingFile=e.target.files?.[0]||null;removeImage=false;if(pendingFile){const url=URL.createObjectURL(pendingFile);el('featuredImagePreview').style.backgroundImage='url("'+url+'")'}});
  window.saveFeaturedHero=async()=>{const btn=el('saveFeaturedHeroBtn');const previous=btn.textContent;try{btn.disabled=true;btn.textContent='Enviando imagem...';let imageUrl=config.imageUrl||'';if(removeImage)imageUrl='';const file=el('featuredImageInput')?.files?.[0]||pendingFile;if(file){if(!window.dramaflixUploadFeaturedFile)throw new Error('O módulo de envio de imagens ainda não ficou pronto. Atualize a página e tente novamente.');imageUrl=await window.dramaflixUploadFeaturedFile(file)}const next={eyebrow:el('featuredEyebrowInput').value.trim(),title:el('featuredTitleInput').value.trim(),meta:el('featuredMetaInput').value.trim(),synopsis:el('featuredSynopsisInput').value.trim(),imageUrl};if(!next.title)throw new Error('Informe o título do destaque.');btn.textContent='Salvando configuração...';if(!window.dramaflixSaveFeaturedHero)throw new Error('Integração Appwrite indisponível.');await window.dramaflixSaveFeaturedHero(next);config=next;window.applyFeaturedHeroConfig(config);window.closeFeaturedHeroEditor();alert('Destaque principal salvo e publicado.')}catch(err){console.error('Falha ao salvar destaque principal:',err);alert('Não foi possível salvar o destaque.\\n\\nDetalhe: '+(err.message||err)+'\\n\\nAbra F12 > Console para ver o diagnóstico completo.')}finally{btn.disabled=false;btn.textContent=previous}};
  window.applyFeaturedHeroConfig(config);
- // Delegação no documento permanece ativa mesmo após mover o modal para o body.
- document.addEventListener('click',async function(event){
-  const button=event.target&&event.target.closest?event.target.closest('#saveFeaturedHeroBtn'):null;
-  if(!button)return;
-  event.preventDefault();event.stopPropagation();
-  if(button.dataset.saving==='1')return;
-  button.dataset.saving='1';button.disabled=true;
-  const previous=button.textContent;button.textContent='Preparando salvamento...';
-  try{
-   if(typeof window.saveFeaturedHero!=='function')throw new Error('A rotina de salvamento do destaque não foi carregada.');
-   if(typeof window.dramaflixSaveFeaturedHero!=='function'&&!window.dramaflixConfigReady){
-    await new Promise((resolve,reject)=>{
-     const ready=()=>{clearTimeout(timer);resolve()};
-     const timer=setTimeout(()=>{window.removeEventListener('dramaflix-config-ready',ready);reject(new Error('A conexão com o Appwrite não terminou de iniciar.'))},20000);
-     window.addEventListener('dramaflix-config-ready',ready,{once:true});
-    });
-   }
-   button.disabled=false;button.dataset.saving='0';
-   await window.saveFeaturedHero();
-  }catch(error){
-   console.error('Falha ao salvar destaque:',error);
-   alert('Não foi possível salvar o destaque: '+(error&&error.message?error.message:String(error)));
-  }finally{
-   button.disabled=false;button.dataset.saving='0';
-   if(button.isConnected&&button.textContent==='Preparando salvamento...')button.textContent=previous;
-  }
- },true);
 })();
 </script>
 <style id="crisdrama-streaming-card-finish">
