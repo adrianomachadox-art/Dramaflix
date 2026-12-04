@@ -2461,3 +2461,38 @@ html body #catalogo{
  html body .shelves .section-head:after{width:70px!important;height:50px!important;right:22px!important;opacity:.25!important}
 }
 </style>
+
+<style id="crisdrama-remove-dots-add-light-beams">
+/* Remove os pontinhos e cria iluminação de cinema com fachos amplos */
+html body section#inicio.hero:after{
+ content:""!important;
+ position:absolute!important;
+ inset:0!important;
+ z-index:0!important;
+ pointer-events:none!important;
+ opacity:1!important;
+ mix-blend-mode:screen!important;
+ background:
+  linear-gradient(112deg,transparent 0 12%,rgba(183,115,255,.02) 15%,rgba(183,115,255,.16) 20%,transparent 34%),
+  linear-gradient(248deg,transparent 0 60%,rgba(209,158,255,.03) 65%,rgba(209,158,255,.17) 71%,transparent 84%),
+  radial-gradient(ellipse 24% 58% at 18% 0%,rgba(198,137,255,.30),transparent 75%),
+  radial-gradient(ellipse 28% 60% at 82% 0%,rgba(158,91,255,.27),transparent 76%),
+  radial-gradient(ellipse 22% 42% at 52% 100%,rgba(211,82,205,.18),transparent 78%)!important;
+ filter:blur(8px)!important;
+}
+html body .shelves:before,
+html body #catalogo:before{
+ background-image:
+  radial-gradient(ellipse at 35% 8%,rgba(217,176,255,.22),transparent 54%),
+  linear-gradient(112deg,transparent 0 20%,rgba(180,125,255,.06) 38%,transparent 58%)!important;
+ background-size:100% 100%!important;
+}
+html body .shelves,
+html body #catalogo{
+ background-image:
+  radial-gradient(ellipse 30% 56% at 82% 8%,rgba(186,125,255,.20),transparent 76%),
+  radial-gradient(ellipse 26% 48% at 96% 78%,rgba(133,75,220,.17),transparent 78%),
+  linear-gradient(112deg,transparent 0 60%,rgba(164,105,255,.08) 72%,transparent 88%),
+  linear-gradient(110deg,#10091b,#130b20 62%,#1b0c29)!important;
+}
+</style>
