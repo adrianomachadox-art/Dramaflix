@@ -226,7 +226,7 @@ header .search{width:100%!important;min-width:0!important;margin:0!important;}
   <label>Sinopse<textarea id="featuredSynopsisInput" rows="3" maxlength="420" placeholder="Escreva uma breve apresentação..."></textarea></label>
   <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:18px">
    <button type="button" class="btn secondary" onclick="clearFeaturedHeroImage()">Remover imagem</button>
-   <div style="display:flex;gap:10px"><button type="button" class="btn secondary" onclick="closeFeaturedHeroEditor()">Cancelar</button><button type="button" class="btn" id="saveFeaturedHeroBtn" onclick="saveFeaturedHero()">Salvar destaque</button></div>
+   <div style="display:flex;gap:10px"><button type="button" class="btn secondary" onclick="closeFeaturedHeroEditor()">Cancelar</button><button type="button" class="btn" id="saveFeaturedHeroBtn">Salvar destaque</button></div>
   </div>
  </div>
 </div><div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="dialog"><button class="close" onclick="closeModal()">✕</button><div class="detail" id="detail"></div></div></div>
@@ -1413,6 +1413,8 @@ html body #inicio.prime-feature-hero *{box-sizing:border-box!important}
 (()=> {
  const KEY='dramaflix_featured_hero_v1';let config={eyebrow:'CRISDRAMAFLIX ORIGINAL',title:'Descubra sua próxima história.',meta:'Drama · Minisséries · Doramas',synopsis:'As melhores minisséries, dramas e doramas para maratonar quando quiser.',imageUrl:''};let pendingFile=null,removeImage=false;
  const el=id=>document.getElementById(id);
+ const saveBtn=el('saveFeaturedHeroBtn');
+ if(saveBtn){saveBtn.type='button';saveBtn.addEventListener('click',function(event){event.preventDefault();event.stopPropagation();if(typeof window.saveFeaturedHero!=='function'){alert('O editor carregou, mas a rotina de salvamento não foi inicializada. Atualize a página com Ctrl + F5.');return;}window.saveFeaturedHero().catch(function(err){console.error('Erro no clique de salvar destaque:',err);alert('Falha ao salvar: '+(err?.message||err));});});}
  window.applyFeaturedHeroConfig=(value)=>{if(!value||typeof value!=='object')return;config={...config,...value};el('featuredEyebrow').textContent=config.eyebrow||'';el('featuredTitle').textContent=config.title||'';el('featuredMeta').innerHTML=(config.meta||'').split('·').map(x=>'<span>'+escapeHTML(x.trim())+'</span>').join('');el('featuredSynopsis').textContent=config.synopsis||'';const bg=el('featuredBackdrop');if(config.imageUrl){bg.style.backgroundImage='url("'+String(config.imageUrl).replace(/["\\]/g,'')+'")';bg.classList.add('has-image')}else{bg.style.backgroundImage='radial-gradient(ellipse at 78% 38%,rgba(35,83,111,.55),transparent 42%),linear-gradient(120deg,#08131f,#142a3b 58%,#080d16)';bg.classList.remove('has-image')}};
  window.openFeaturedHeroEditor=()=>{try{
   const modal=document.getElementById('featuredHeroModal');
