@@ -1502,20 +1502,22 @@ html body .movie .language-badge,html body .movie .series-meta span{
 #settingsScreen{z-index:99990!important}
 </style>
 <style id="crisdrama-card-title-no-cut">
-/* Corrige somente a área dos títulos dos cards: texto completo, sem corte */
-html body .movie > h3{
+/* Apresentação dos títulos: texto integral, com altura flexível e sem recorte */
+html body .movie h3{
   display:block!important;
+  box-sizing:border-box!important;
   height:auto!important;
-  min-height:3.9em!important;
+  min-height:0!important;
   max-height:none!important;
-  margin:7px 0 5px!important;
+  margin:8px 0 6px!important;
   padding:8px 9px!important;
-  line-height:1.35!important;
+  line-height:1.4!important;
   white-space:normal!important;
   overflow:visible!important;
   overflow-wrap:anywhere!important;
   word-break:normal!important;
   text-overflow:clip!important;
   -webkit-line-clamp:unset!important;
+  -webkit-box-orient:initial!important;
 }
 </style>
