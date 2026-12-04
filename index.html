@@ -2112,3 +2112,26 @@ html body .hero-feature-synopsis,
 html body .hero p{color:#e0d4f0!important}
 html body .footer{color:#a995c4!important}
 </style>
+
+<style id="crisdrama-logo-slightly-larger">
+/* Logo um pouco maior, mantendo o cabeçalho proporcional */
+html body>header .logo{
+ gap:12px!important;
+ font-size:clamp(25px,2vw,31px)!important;
+}
+html body>header .logo img{
+ width:56px!important;
+ height:56px!important;
+ flex:0 0 56px!important;
+ border-radius:10px!important;
+ object-fit:cover!important;
+}
+@media(max-width:700px){
+ html body>header .logo{font-size:22px!important;gap:9px!important}
+ html body>header .logo img{
+  width:46px!important;
+  height:46px!important;
+  flex-basis:46px!important;
+ }
+}
+</style>
