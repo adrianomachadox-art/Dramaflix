@@ -2371,3 +2371,93 @@ html body #catalogo #grid{
  html body .shelves .section-head:after{width:25%!important;right:-6%!important;opacity:.16!important}
 }
 </style>
+
+<style id="crisdrama-cinema-realistic-decor">
+/* Retira os emojis e substitui por adereços desenhados em CSS, com volume e luz */
+html body .shelves:before,
+html body #catalogo:before{
+ content:""!important;
+ position:absolute!important;
+ z-index:0!important;
+ right:clamp(190px,24vw,390px)!important;
+ top:25%!important;
+ width:76px!important;
+ height:104px!important;
+ font-size:0!important;
+ opacity:.9!important;
+ transform:rotate(-7deg)!important;
+ pointer-events:none!important;
+ /* Pipoca em grãos irregulares + balde cônico com brilho e sombra */
+ background:
+  radial-gradient(ellipse at 31% 18%,#fff3d1 0 5px, #e9c98e 6px,transparent 8px),
+  radial-gradient(ellipse at 53% 12%,#fff8e8 0 6px,#e8cb91 7px,transparent 9px),
+  radial-gradient(ellipse at 72% 22%,#fff0c9 0 5px,#d9b779 6px,transparent 8px),
+  radial-gradient(ellipse at 42% 31%,#fff8df 0 6px,#e5c58b 7px,transparent 9px),
+  radial-gradient(ellipse at 66% 36%,#fff1cf 0 5px,#dfbd7d 6px,transparent 8px),
+  linear-gradient(105deg,#8f153f 0%,#f6e7d1 18%,#b51d4b 34%,#f8e8d0 53%,#9f163d 74%,#f7e4c9 100%);
+ background-size:100% 44%,100% 100%;
+ background-repeat:no-repeat;
+ background-position:top,bottom;
+ clip-path:polygon(8% 36%,92% 36%,78% 100%,22% 100%);
+ filter:drop-shadow(0 10px 12px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(193,139,255,.28));
+}
+html body .shelves:after,
+html body #catalogo:after{
+ content:""!important;
+ position:absolute!important;
+ z-index:0!important;
+ right:clamp(40px,8vw,140px)!important;
+ top:42%!important;
+ bottom:auto!important;
+ width:88px!important;
+ height:88px!important;
+ font-size:0!important;
+ opacity:.78!important;
+ border-radius:50%!important;
+ border:9px solid #7d4aa8!important;
+ background:
+  radial-gradient(circle at 50% 50%,#21152e 0 8px,#b58bd8 9px 12px,#342047 13px 18px,transparent 19px),
+  radial-gradient(circle at 50% 50%,transparent 0 27px,#c59ae9 28px 31px,#4d2d68 32px 35px,transparent 36px),
+  radial-gradient(circle at 50% 50%,#160f21 0 100%)!important;
+ box-shadow:inset 0 0 12px #e2c0ff66,0 7px 16px #0009,0 0 20px #a86bdf66!important;
+ pointer-events:none!important;
+ transform:rotate(-12deg)!important;
+}
+html body .shelves .section-head:after{
+ content:""!important;
+ position:absolute!important;
+ z-index:0!important;
+ right:clamp(70px,13vw,205px)!important;
+ top:clamp(55px,8vw,100px)!important;
+ width:112px!important;
+ height:76px!important;
+ border:1px solid #b88bd8!important;
+ border-radius:5px!important;
+ background:
+  repeating-linear-gradient(115deg,#d8c7e5 0 12px,#21162d 12px 24px) top/100% 17px no-repeat,
+  linear-gradient(180deg,#412456,#160e20 62%,#0c0911)!important;
+ box-shadow:0 8px 18px #000a,0 0 18px #a35ee766,inset 0 0 12px #d9b5ff22!important;
+ transform:rotate(-8deg)!important;
+ pointer-events:none!important;
+}
+html body .shelves .section-head:before{
+ opacity:.7!important;
+ background:linear-gradient(180deg,rgba(223,186,255,.32),rgba(160,100,230,.10) 48%,transparent)!important;
+ filter:blur(12px)!important;
+}
+/* Película em curvas de luz no fundo, longe da área das capas */
+html body .shelves,
+html body #catalogo{
+ background-image:
+  radial-gradient(ellipse at 86% 18%,rgba(187,130,255,.19),transparent 28%),
+  radial-gradient(ellipse at 95% 76%,rgba(129,66,203,.16),transparent 30%),
+  radial-gradient(ellipse at 70% 48%,rgba(255,205,145,.06),transparent 24%),
+  repeating-linear-gradient(165deg,transparent 0 118px,rgba(185,132,235,.10) 119px 121px,transparent 123px 150px),
+  linear-gradient(110deg,#10091b,#130b20 62%,#1b0c29)!important;
+}
+@media(max-width:700px){
+ html body .shelves:before{right:75px!important;top:35%!important;width:48px!important;height:70px!important;opacity:.42!important}
+ html body .shelves:after{right:18px!important;top:55%!important;width:54px!important;height:54px!important;opacity:.3!important}
+ html body .shelves .section-head:after{width:70px!important;height:50px!important;right:22px!important;opacity:.25!important}
+}
+</style>
