@@ -1428,6 +1428,8 @@ html body #inicio.prime-feature-hero *{box-sizing:border-box!important}
   document.getElementById('featuredImagePreview').style.backgroundImage=config.imageUrl?'url("'+String(config.imageUrl).replace(/["\\]/g,'')+'")':'none';
   modal.hidden=false;modal.classList.add('show');modal.style.cssText+=';display:flex!important;visibility:visible!important;opacity:1!important;z-index:2147483000!important;position:fixed!important;inset:0!important;pointer-events:auto!important';
   document.body.appendChild(modal);
+  const saveButton=document.getElementById('saveFeaturedHeroBtn');
+  if(saveButton){saveButton.type='button';saveButton.disabled=false;saveButton.onclick=function(event){event.preventDefault();event.stopImmediatePropagation();const run=window.saveFeaturedHero;if(typeof run!=='function'){alert('A rotina de salvamento não carregou. Atualize a página com Ctrl + F5.');return false;}run().catch(function(error){console.error('Falha no salvamento do destaque:',error);alert('Erro ao salvar destaque: '+(error&&error.message?error.message:String(error)));});return false;};}
  }catch(err){console.error('Erro ao abrir editor do destaque:',err);alert('Erro ao abrir o editor: '+(err.message||err));}};
  window.closeFeaturedHeroEditor=()=>{const modal=el('featuredHeroModal');if(modal){modal.classList.remove('show');modal.style.display='none';modal.removeAttribute('aria-modal')}};
  window.clearFeaturedHeroImage=()=>{pendingFile=null;removeImage=true;el('featuredImageInput').value='';el('featuredImagePreview').style.backgroundImage='none'};
