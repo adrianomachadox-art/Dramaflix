@@ -1521,3 +1521,54 @@ html body .movie h3{
   -webkit-box-orient:initial!important;
 }
 </style>
+
+<style id="crisdrama-mobile-header-search-fix">
+/* No celular, separa a busca da navegação para evitar sobreposição */
+@media(max-width:600px){
+  body>header{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    gap:8px 12px!important;
+    padding:10px 12px!important;
+    min-height:0!important;
+    height:auto!important;
+  }
+  body>header .logo{order:1!important;flex:0 0 auto!important;max-width:100%!important}
+  body>header .search{
+    order:2!important;
+    flex:1 1 100%!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    margin:0!important;
+    box-sizing:border-box!important;
+  }
+  body>header .search input{
+    width:100%!important;
+    min-width:0!important;
+  }
+  body>header nav{
+    order:3!important;
+    flex:1 1 100%!important;
+    width:100%!important;
+    min-width:0!important;
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    gap:16px!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    padding:3px 0 5px!important;
+    scrollbar-width:none!important;
+    -webkit-overflow-scrolling:touch;
+  }
+  body>header nav::-webkit-scrollbar{display:none!important}
+  body>header nav a{
+    flex:0 0 auto!important;
+    white-space:nowrap!important;
+    min-height:34px!important;
+    padding:7px 2px!important;
+  }
+  body>header #settingsBtn{order:4!important}
+}
+</style>
