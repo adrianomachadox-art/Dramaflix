@@ -2169,3 +2169,43 @@ html body>header .logo img{
  html body>header .search{max-width:140px!important}
 }
 </style>
+
+<style id="crisdrama-cinema-atmosphere-shelves">
+/* Ambiente cinematográfico discreto, mantendo as áreas das capas limpas */
+html body .shelves,
+html body #catalogo{
+ position:relative!important;
+ isolation:isolate!important;
+ background-color:transparent!important;
+ background-image:
+  radial-gradient(ellipse at 8% 16%,rgba(171,116,255,.105) 0%,rgba(171,116,255,.035) 19%,transparent 43%),
+  radial-gradient(ellipse at 91% 72%,rgba(117,75,205,.10) 0%,rgba(117,75,205,.035) 21%,transparent 46%),
+  radial-gradient(ellipse at 52% 48%,rgba(218,195,255,.035) 0%,transparent 34%),
+  linear-gradient(115deg,rgba(34,22,53,.20),transparent 38%,rgba(28,18,45,.18))!important;
+ background-repeat:no-repeat!important;
+ background-size:100% 100%!important;
+}
+html body .shelves:before,
+html body #catalogo:before{
+ content:""!important;
+ position:absolute!important;
+ inset:0!important;
+ z-index:-1!important;
+ pointer-events:none!important;
+ opacity:.22!important;
+ background-image:
+  radial-gradient(circle,rgba(224,205,255,.65) 0 1px,transparent 1.8px),
+  radial-gradient(circle,rgba(169,133,231,.55) 0 1px,transparent 2px),
+  linear-gradient(112deg,transparent 0 17%,rgba(180,145,255,.045) 17.2%,transparent 18.2% 79%,rgba(180,145,255,.04) 79.2%,transparent 80%);
+ background-size:83px 79px,127px 113px,100% 100%!important;
+ background-position:13px 9px,47px 31px,center!important;
+}
+html body .shelves .section-head,
+html body .shelves .shelf,
+html body #catalogo .section-head,
+html body #catalogo #categoryFilters,
+html body #catalogo #grid{
+ position:relative!important;
+ z-index:1!important;
+}
+</style>
