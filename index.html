@@ -1747,3 +1747,45 @@ html body .shelves .shelf .movie .status-badge{
   white-space:nowrap!important;
 }
 </style>
+
+<style id="crisdrama-header-nav-search-spacing-fix">
+/* Evita que o campo de busca cubra os últimos links do menu em larguras intermediárias */
+@media(max-width:950px){
+  body>header{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    column-gap:14px!important;
+    row-gap:8px!important;
+  }
+  body>header .logo{order:1!important;flex:0 0 auto!important}
+  body>header .search{
+    order:2!important;
+    flex:1 1 190px!important;
+    width:auto!important;
+    min-width:160px!important;
+    max-width:320px!important;
+    margin-left:auto!important;
+  }
+  body>header nav{
+    order:3!important;
+    flex:1 1 100%!important;
+    width:100%!important;
+    min-width:0!important;
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    justify-content:flex-start!important;
+    gap:clamp(12px,2vw,22px)!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    padding:4px 0 5px!important;
+    scrollbar-width:none!important;
+    -webkit-overflow-scrolling:touch;
+  }
+  body>header nav::-webkit-scrollbar{display:none!important}
+  body>header nav a{flex:0 0 auto!important;white-space:nowrap!important}
+}
+@media(max-width:700px){
+  body>header .search{flex:1 1 140px!important;max-width:none!important;min-width:0!important}
+}
+</style>
