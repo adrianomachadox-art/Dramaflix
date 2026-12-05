@@ -235,7 +235,43 @@ header .search{width:100%!important;min-width:0!important;margin:0!important;}
  </div>
 </div><div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="dialog"><button class="close" onclick="closeModal()">✕</button><div class="detail" id="detail"></div></div></div>
 
-<div class="modal" id="editModal" style="z-index:30"><div class="dialog" style="padding:22px"><button type="button" class="close" onclick="closeEdit()">×</button><h2 id="formTitle">Adicionar filme</h2><form id="movieForm"><input id="movieId" type="hidden"><label>Título<input id="titleInput" required></label><label>Título alternativo<input id="altTitleInput"></label><label>Sinopse<textarea id="synopsisInput" rows="4"></textarea></label><label>Capa<input id="coverInput" type="file" accept="image/*"></label><img id="coverPreview" style="display:none;max-width:180px;border-radius:10px;margin:10px 0" alt="Prévia da capa"><label>Idioma / Versões disponíveis<div id="languageInput" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px"><label style="display:flex;align-items:center;gap:8px;font-weight:normal;margin:0"><input type="checkbox" class="languagePick" value="Dublado" style="width:auto"> Dublado</label><label style="display:flex;align-items:center;gap:8px;font-weight:normal;margin:0"><input type="checkbox" class="languagePick" value="Legendado" style="width:auto"> Legendado</label></div></label><label>Categoria(s)<div id="categoryInput" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"></div></label><label>Duração<input id="durationInput" placeholder="Ex.: 45 min"></label><label>Status<select id="statusInput"><option>Completa</option><option>Em andamento</option></select></label><label><input type="checkbox" id="fullDoramaInput"> Dorama completo (R$ 6,00)</label><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px"><button type="button" class="btn secondary" onclick="closeEdit()">Cancelar</button><button type="submit" class="btn">Salvar</button></div></form></div></div>
+<div class="modal" id="editModal" style="z-index:30"><div class="dialog" style="padding:22px"><button type="button" class="close" onclick="closeEdit()">×</button><h2 id="formTitle">Adicionar filme</h2><form id="movieForm" class="movie-editor-form">
+<input id="movieId" type="hidden">
+<section class="editor-section">
+ <div class="editor-section-heading"><span>01</span><div><strong>Informações da série</strong><small>Identificação e apresentação</small></div></div>
+ <div class="editor-fields two">
+  <label>Título da série<input id="titleInput" required placeholder="Digite o título principal"></label>
+  <label>Título alternativo<input id="altTitleInput" placeholder="Título em outro idioma (opcional)"></label>
+  <label class="full">Sinopse<textarea id="synopsisInput" rows="4" placeholder="Escreva uma breve apresentação da série..."></textarea></label>
+ </div>
+</section>
+<section class="editor-section">
+ <div class="editor-section-heading"><span>02</span><div><strong>Capa</strong><small>Imagem principal que aparecerá no catálogo</small></div></div>
+ <div class="editor-cover-area">
+  <label class="editor-file-field">Selecionar imagem da capa<input id="coverInput" type="file" accept="image/*"></label>
+  <div class="editor-cover-preview"><img id="coverPreview" style="display:none" alt="Prévia da capa"><span>Prévia da capa</span></div>
+ </div>
+</section>
+<section class="editor-section">
+ <div class="editor-section-heading"><span>03</span><div><strong>Idioma e categorias</strong><small>Selecione todas as opções que se aplicam</small></div></div>
+ <div class="editor-subheading">Versões disponíveis</div>
+ <div id="languageInput" class="editor-choice-row">
+  <label><input type="checkbox" class="languagePick" value="Dublado"> Dublado</label>
+  <label><input type="checkbox" class="languagePick" value="Legendado"> Legendado</label>
+ </div>
+ <div class="editor-subheading category-subheading">Categorias</div>
+ <div id="categoryInput" class="editor-category-grid"></div>
+</section>
+<section class="editor-section">
+ <div class="editor-section-heading"><span>04</span><div><strong>Detalhes adicionais</strong><small>Duração, situação e tipo de conteúdo</small></div></div>
+ <div class="editor-fields two">
+  <label>Duração<input id="durationInput" placeholder="Ex.: 45 min"></label>
+  <label>Status<select id="statusInput"><option>Completa</option><option>Em andamento</option></select></label>
+ </div>
+ <label class="editor-check-card"><input type="checkbox" id="fullDoramaInput"> <span><strong>Dorama completo</strong><small>Aplicar identificação de dorama completo (R$ 6,00)</small></span></label>
+</section>
+<div class="editor-form-actions"><button type="button" class="btn secondary" onclick="closeEdit()">Cancelar</button><button type="submit" class="btn">Salvar série</button></div>
+</form></div></div>
 <script>
 const initialMovies=[];
 const STORAGE='crisdramaflix_movies_v1';const PASS_STORAGE='crisdramaflix_admin_pass_v1';const DEFAULT_ADMIN_PASS='crisdramaflix';const WA_STORAGE='crisdramaflix_whatsapp_v1';const DB_NAME='CrisDramaflixStorage';const DB_STORE='assets';let db=null;let whatsappNumber='';let movies=[],admin=false,editingId=null,coverData='';function loadMovies(){return []}function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(DB_STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}function dbGet(key){return new Promise((resolve,reject)=>{const r=db.transaction(DB_STORE,'readonly').objectStore(DB_STORE).get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}function dbSet(key,value){return new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).put(value,key);tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})}async function saveMovies(){try{if(typeof window.persistDramaflixCatalog!=='function')throw new Error('Servidor Appwrite ainda não inicializado.');await window.persistDramaflixCatalog(movies);return true}catch(err){alert('Não foi possível salvar no Appwrite. Nenhuma alteração foi confirmada. '+(err?.message||err));return false}}async function initializeStorage(){db=await openDB();/* O catálogo público é sempre definido pelo Appwrite. Nunca reidratar capas antigas do IndexedDB/localStorage, pois isso pode sobrescrever a resposta remota numa corrida de inicialização. */movies=window.dramaflixRemoteLoaded&&Array.isArray(window.movies)?window.movies:[];if(window.dramaflixRemoteLoaded){try{await dbSet('movies',movies)}catch(err){console.warn('Não foi possível atualizar o cache local; mantendo catálogo remoto.',err)}}}
@@ -3180,5 +3216,99 @@ html body #detail .whatsapp-btn:hover{
  color:#052b18!important;
  box-shadow:0 0 0 2px rgba(72,220,137,.16),0 7px 24px rgba(30,190,105,.4)!important;
  filter:brightness(1.04)!important;
+}
+</style>
+
+<style id="crisdrama-organized-movie-editor">
+#editModal{padding:18px!important;align-items:center!important}
+#editModal .dialog{
+ width:min(900px,96vw)!important;max-width:900px!important;
+ max-height:min(90vh,900px)!important;overflow-y:auto!important;
+ padding:30px!important;border:1px solid rgba(255,104,173,.3)!important;
+ border-radius:20px!important;
+ background:linear-gradient(145deg,#19141f,#121119 72%)!important;
+ box-shadow:0 24px 80px rgba(0,0,0,.7),0 0 34px rgba(255,76,155,.08)!important;
+}
+#editModal #formTitle{font-size:26px!important;color:#ffadd0!important;margin:0 0 22px!important}
+#movieForm.movie-editor-form{display:flex!important;flex-direction:column!important;gap:18px!important}
+#movieForm .editor-section{
+ padding:20px!important;border:1px solid rgba(255,145,194,.15)!important;
+ border-radius:15px!important;background:rgba(255,255,255,.025)!important;
+}
+#movieForm .editor-section-heading{display:flex!important;align-items:center!important;gap:12px!important;margin-bottom:18px!important}
+#movieForm .editor-section-heading>span{
+ display:grid!important;place-items:center!important;width:36px!important;height:36px!important;
+ border-radius:11px!important;background:rgba(255,91,165,.14)!important;
+ border:1px solid rgba(255,117,181,.4)!important;color:#ff9bc9!important;font-weight:800!important;
+}
+#movieForm .editor-section-heading div{display:flex!important;flex-direction:column!important;gap:3px!important}
+#movieForm .editor-section-heading strong{font-size:16px!important;color:#ffe3ef!important}
+#movieForm .editor-section-heading small{font-size:12px!important;color:#bd9aaa!important}
+#movieForm .editor-fields{display:grid!important;gap:14px!important}
+#movieForm .editor-fields.two{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#movieForm .editor-fields label{display:flex!important;flex-direction:column!important;gap:7px!important;margin:0!important;color:#f4c9dc!important;font-size:13px!important;font-weight:700!important}
+#movieForm .editor-fields .full{grid-column:1/-1!important}
+#movieForm input:not([type=checkbox]),#movieForm textarea,#movieForm select{
+ width:100%!important;min-width:0!important;padding:12px 13px!important;
+ border:1px solid #493344!important;border-radius:9px!important;
+ background:#100d15!important;color:#fff!important;font:inherit!important;
+}
+#movieForm input:focus,#movieForm textarea:focus,#movieForm select:focus{
+ outline:none!important;border-color:#ff78b6!important;box-shadow:0 0 0 3px rgba(255,94,166,.12)!important;
+}
+#movieForm textarea{min-height:100px!important;resize:vertical!important}
+#movieForm .editor-cover-area{display:grid!important;grid-template-columns:minmax(0,1fr) 150px!important;gap:18px!important;align-items:start!important}
+#movieForm .editor-file-field{display:flex!important;flex-direction:column!important;gap:10px!important;color:#f4c9dc!important;font-size:13px!important;font-weight:700!important}
+#movieForm #coverInput{padding:13px!important;border:1px dashed #a85d87!important;background:rgba(255,91,165,.045)!important}
+#movieForm .editor-cover-preview{
+ min-height:170px!important;border:1px dashed #67465b!important;border-radius:11px!important;
+ background:#100d15!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;gap:8px!important;
+ color:#a98b9c!important;font-size:11px!important;overflow:hidden!important;
+}
+#movieForm #coverPreview{display:block!important;max-width:100%!important;max-height:210px!important;object-fit:contain!important;border-radius:8px!important;margin:0!important}
+#movieForm .editor-subheading{font-size:12px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.07em!important;color:#ffacd0!important;margin:2px 0 10px!important}
+#movieForm .editor-choice-row{display:flex!important;flex-wrap:wrap!important;gap:10px!important}
+#movieForm .editor-choice-row label,#movieForm .editor-category-grid label{
+ display:flex!important;align-items:center!important;gap:9px!important;margin:0!important;
+ padding:10px 12px!important;border:1px solid #503448!important;border-radius:9px!important;
+ background:rgba(255,255,255,.025)!important;color:#f8e5ee!important;font-size:13px!important;
+}
+#movieForm input[type=checkbox]{width:17px!important;height:17px!important;accent-color:#f04d99!important;flex:0 0 auto!important}
+#movieForm .category-subheading{margin-top:18px!important}
+#movieForm .editor-category-grid{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;
+}
+#movieForm .editor-category-grid label{font-weight:500!important;min-width:0!important}
+#movieForm .editor-check-card{
+ display:flex!important;align-items:center!important;gap:12px!important;
+ margin:16px 0 0!important;padding:13px!important;border:1px solid #654154!important;
+ border-radius:10px!important;background:rgba(255,91,165,.055)!important;color:#fff!important;
+}
+#movieForm .editor-check-card span{display:flex!important;flex-direction:column!important;gap:3px!important}
+#movieForm .editor-check-card strong{font-size:13px!important}
+#movieForm .editor-check-card small{font-size:11px!important;color:#bd9aaa!important}
+#movieForm .editor-form-actions{
+ display:flex!important;justify-content:flex-end!important;gap:10px!important;
+ padding-top:6px!important;position:sticky!important;bottom:-30px!important;
+ background:linear-gradient(180deg,rgba(20,16,25,0),#141019 30%)!important;
+}
+#movieForm .editor-form-actions .btn{min-width:130px!important;padding:12px 18px!important}
+@media(max-width:700px){
+ #editModal{padding:8px!important;align-items:flex-start!important}
+ #editModal .dialog{width:100%!important;max-width:none!important;max-height:94svh!important;padding:18px 14px!important;border-radius:15px!important}
+ #editModal #formTitle{font-size:22px!important}
+ #movieForm .editor-section{padding:14px!important}
+ #movieForm .editor-fields.two{grid-template-columns:1fr!important}
+ #movieForm .editor-cover-area{grid-template-columns:1fr 112px!important;gap:10px!important}
+ #movieForm .editor-cover-preview{min-height:145px!important}
+ #movieForm .editor-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+ #movieForm .editor-category-grid label{padding:9px 7px!important;font-size:11px!important}
+ #movieForm .editor-form-actions{bottom:-18px!important}
+ #movieForm .editor-form-actions .btn{min-width:0!important;flex:1!important}
+}
+@media(max-width:380px){
+ #movieForm .editor-cover-area{grid-template-columns:1fr!important}
+ #movieForm .editor-cover-preview{min-height:100px!important}
 }
 </style>
