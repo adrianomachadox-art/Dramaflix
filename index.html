@@ -3562,3 +3562,45 @@ html body .section-head h2{
  }
 }
 </style>
+
+<style id="crisdrama-cover-fill-no-black-bars">
+/* Preenche o quadro da capa e elimina faixas pretas incorporadas à imagem */
+html body .movie .poster{
+ aspect-ratio:2/3!important;
+ overflow:hidden!important;
+ background:#100b15!important;
+}
+html body .movie .poster img{
+ width:100%!important;
+ height:100%!important;
+ max-width:none!important;
+ max-height:none!important;
+ object-fit:cover!important;
+ object-position:center center!important;
+ transform:scale(1.14)!important;
+}
+/* Aplica o mesmo preenchimento à capa da janela de detalhes */
+html body #detail .detail-cover{
+ width:min(100%,300px)!important;
+ aspect-ratio:2/3!important;
+ height:auto!important;
+ overflow:hidden!important;
+ position:relative!important;
+ display:block!important;
+ background:#100b15!important;
+}
+html body #detail .detail-cover img{
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ max-width:none!important;
+ max-height:none!important;
+ object-fit:cover!important;
+ object-position:center center!important;
+ transform:scale(1.14)!important;
+}
+@media(max-width:750px){
+ html body .movie .poster img,
+ html body #detail .detail-cover img{transform:scale(1.14)!important}
+}
+</style>
