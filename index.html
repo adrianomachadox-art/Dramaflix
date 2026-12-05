@@ -295,7 +295,7 @@ async function uploadCatalogCover(dataUrl){if(!dataUrl||!dataUrl.startsWith('dat
 document.getElementById('movieForm')?.addEventListener('submit',async e=>{e.preventDefault();let title=document.getElementById('titleInput').value.trim(),altTitle=document.getElementById('altTitleInput').value.trim(),synopsis=document.getElementById('synopsisInput').value.trim(),language=[...document.querySelectorAll('.languagePick:checked')].map(x=>x.value).join(' e ')||'Dublado',categories=[...document.querySelectorAll('.categoryPick:checked')].map(x=>x.value),fullDorama=document.getElementById('fullDoramaInput').checked,duration=document.getElementById('durationInput').value.trim(),status=document.getElementById('statusInput').value;if(!title||!coverData){alert('Preencha o título e selecione uma capa. A sinopse é opcional.');return}if(!categories.length){alert('Selecione pelo menos uma categoria.');return}let id=editingId||('m'+Date.now());let old=movies.find(m=>m.id===id);try{let poster=await uploadCatalogCover(coverData);let movie={id,title,altTitle,poster,synopsis,language,categories,category:categories[0],fullDorama,duration,status};if(old)movies=movies.map(m=>m.id===id?movie:m);else movies.unshift(movie);if(await saveMovies()){closeEdit();render();alert('Série salva e capa enviada ao Storage com sucesso!')}else{alert('Não foi possível confirmar o salvamento no Appwrite.')}}catch(err){console.error('Dramaflix catalog cover upload/save error',err);alert('Falha ao enviar/salvar no Appwrite: '+(err?.message||err))}});
 const requestSeriesLink=document.getElementById('requestSeriesLink');if(requestSeriesLink){const digits=(whatsappNumber||'').replace(/\D/g,'');requestSeriesLink.href=digits?`https://wa.me/${digits}`:'https://wa.me/';}
 document.getElementById('search')?.addEventListener('input',()=>{render();if(document.getElementById('search').value.trim())document.getElementById('catalogo').scrollIntoView({behavior:'smooth',block:'start'});});document.addEventListener('keydown',async e=>{if(e.altKey&&e.shiftKey&&e.key.toLowerCase()==='d'){e.preventDefault();try{if(typeof window.dramaflixAdminLogin!=='function'){notify('Módulo Appwrite ainda está carregando.');return;}const ok=await window.dramaflixAdminLogin();if(!ok)return;admin=true;document.getElementById('adminbar').classList.add('show');render();notify('Acesso administrativo autenticado.')}catch(err){notify('Falha ao abrir Admin: '+(err.message||err));}}});
-document.getElementById('adminExit')?.addEventListener('click',async()=>{admin=false;document.getElementById('adminbar').classList.remove('show');try{if(typeof window.dramaflixAdminLogout==='function')await window.dramaflixAdminLogout()}catch{}render();});/* addMovie click is handled by its inline authenticated handler */document.getElementById('adminbar').insertAdjacentHTML('beforeend','<button class="btn secondary" id="manageTop">Gerenciar Mais assistidos</button>');document.getElementById('manageTop')?.addEventListener('click',async()=>{try{if(typeof window.waitDramaflixBridge==='function')await window.waitDramaflixBridge();if(typeof window.dramaflixAdminLogin!=='function')throw new Error('Autenticação Appwrite indisponível.');const ok=await window.dramaflixAdminLogin(false);if(!ok)return;admin=true;document.getElementById('adminbar').classList.add('show');render();await openTopManager();}catch(e){alert('Não foi possível abrir o gerenciamento de Mais assistidos: '+(e.message||e));}});document.getElementById('adminbar').insertAdjacentHTML('beforeend','<button class=\"btn secondary\" id=\"setWhatsApp\">Configurar WhatsApp</button>');document.getElementById('setWhatsApp')?.addEventListener('click',async()=>{let n=prompt('Informe seu WhatsApp com código do país e DDD, somente números (ex.: 5511999999999):',whatsappNumber);if(n!==null){const previous=whatsappNumber;whatsappNumber=n.replace(/\D/g,'');try{if(!window.syncDramaflixSharedConfig)throw new Error('Appwrite indisponível');await window.syncDramaflixSharedConfig();alert('WhatsApp salvo no Appwrite e compartilhado.')}catch(e){whatsappNumber=previous;alert('Não foi possível salvar no Appwrite: '+(e.message||e));}}});initializeStorage().then(()=>{render()}).catch(err=>{console.error('Falha ao inicializar catálogo local:',err);render();});
+document.getElementById('adminExit')?.addEventListener('click',async()=>{admin=false;document.getElementById('adminbar').classList.remove('show');try{if(typeof window.dramaflixAdminLogout==='function')await window.dramaflixAdminLogout()}catch{}render();});/* addMovie click is handled by its inline authenticated handler */document.getElementById('adminbarContent').insertAdjacentHTML('beforeend','<button class="btn secondary" id="manageTop">Gerenciar Mais assistidos</button>');document.getElementById('manageTop')?.addEventListener('click',async()=>{try{if(typeof window.waitDramaflixBridge==='function')await window.waitDramaflixBridge();if(typeof window.dramaflixAdminLogin!=='function')throw new Error('Autenticação Appwrite indisponível.');const ok=await window.dramaflixAdminLogin(false);if(!ok)return;admin=true;document.getElementById('adminbar').classList.add('show');render();await openTopManager();}catch(e){alert('Não foi possível abrir o gerenciamento de Mais assistidos: '+(e.message||e));}});document.getElementById('adminbarContent').insertAdjacentHTML('beforeend','<button class=\"btn secondary\" id=\"setWhatsApp\">Configurar WhatsApp</button>');document.getElementById('setWhatsApp')?.addEventListener('click',async()=>{let n=prompt('Informe seu WhatsApp com código do país e DDD, somente números (ex.: 5511999999999):',whatsappNumber);if(n!==null){const previous=whatsappNumber;whatsappNumber=n.replace(/\D/g,'');try{if(!window.syncDramaflixSharedConfig)throw new Error('Appwrite indisponível');await window.syncDramaflixSharedConfig();alert('WhatsApp salvo no Appwrite e compartilhado.')}catch(e){whatsappNumber=previous;alert('Não foi possível salvar no Appwrite: '+(e.message||e));}}});initializeStorage().then(()=>{render()}).catch(err=>{console.error('Falha ao inicializar catálogo local:',err);render();});
 
 Object.defineProperty(window,'movies',{configurable:true,get:()=>movies,set:v=>{movies=v;}});window.render=render;window.saveMovies=saveMovies;
 </script><script>
@@ -3358,3 +3358,63 @@ body.movie-editor-open #requestSeriesLink{visibility:hidden!important;pointer-ev
  }
 })();
 </script>
+
+<style id="crisdrama-admin-panel-all-controls-grouped">
+/* Todos os comandos administrativos pertencem ao mesmo painel recolhível */
+#adminbar{
+ display:none!important;
+ position:relative!important;
+ z-index:40!important;
+ padding:14px clamp(16px,3vw,42px) 18px!important;
+ background:linear-gradient(180deg,#17121e,#120f18)!important;
+ border-bottom:1px solid rgba(255,105,177,.28)!important;
+}
+#adminbar.show{display:block!important}
+#adminbar .adminbar-toggle{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:10px!important;
+ min-width:160px!important;
+ margin:0 auto 12px!important;
+}
+#adminbar .adminbar-content{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ align-items:stretch!important;
+ gap:10px!important;
+ width:100%!important;
+}
+#adminbar.is-collapsed .adminbar-content{display:none!important}
+#adminbar .adminbar-content>strong,
+#adminbar .adminbar-content>.meta{
+ grid-column:1/-1!important;
+ text-align:left!important;
+}
+#adminbar .adminbar-content>strong{
+ color:#ffadd0!important;
+ font-size:15px!important;
+ padding:2px 0 4px!important;
+}
+#adminbar .adminbar-content>.meta{
+ color:#d9a7bf!important;
+ font-size:12px!important;
+}
+#adminbar .adminbar-content>button{
+ width:100%!important;
+ min-width:0!important;
+ min-height:42px!important;
+ margin:0!important;
+ white-space:normal!important;
+ line-height:1.25!important;
+}
+@media(max-width:900px){
+ #adminbar .adminbar-content{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:560px){
+ #adminbar{padding:12px 12px 15px!important}
+ #adminbar .adminbar-content{grid-template-columns:1fr!important;gap:8px!important}
+ #adminbar .adminbar-content>strong,#adminbar .adminbar-content>.meta{grid-column:1!important}
+ #adminbar .adminbar-content>button{min-height:40px!important}
+}
+</style>
