@@ -3456,3 +3456,44 @@ html body #detail .detail-cover img{
  html body .movie .poster img{object-fit:contain!important}
 }
 </style>
+
+<style id="crisdrama-detail-cover-remove-empty-frame">
+/* A capa ocupa a coluna sem moldura ou limite artificial */
+html body #detail .detail-cover{
+ width:100%!important;
+ min-width:0!important;
+ display:flex!important;
+ align-items:flex-start!important;
+ justify-content:center!important;
+ padding:0!important;
+ margin:0!important;
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+ overflow:visible!important;
+}
+html body #detail .detail-cover img{
+ display:block!important;
+ width:100%!important;
+ max-width:300px!important;
+ max-height:none!important;
+ height:auto!important;
+ aspect-ratio:auto!important;
+ object-fit:initial!important;
+ object-position:center!important;
+ padding:0!important;
+ margin:0!important;
+ border:0!important;
+ outline:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ background:transparent!important;
+}
+/* Em telas menores, usa toda a largura disponível da coluna */
+@media(max-width:750px){
+ html body #detail .detail-cover img{
+  width:min(100%,320px)!important;
+  max-width:320px!important;
+ }
+}
+</style>
