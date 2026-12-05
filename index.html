@@ -3312,3 +3312,9 @@ html body #detail .whatsapp-btn:hover{
  #movieForm .editor-cover-preview{min-height:100px!important}
 }
 </style>
+
+<style id="crisdrama-cover-preview-visibility-fix">
+#movieForm #coverPreview[style*="display: none"]{display:none!important}
+#movieForm #coverPreview[style*="display: block"]{display:block!important}
+#movieForm .editor-cover-preview:has(#coverPreview[style*="display: block"])>span{display:none!important}
+</style>
