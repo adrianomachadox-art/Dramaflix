@@ -3122,3 +3122,45 @@ html body .request-series-wrap .request-series-arrow{
  }
 }
 </style>
+
+<style id="crisdrama-request-series-extra-emphasis">
+html body .request-series-wrap .request-series-card{
+  border:2px solid #ff68ad!important;
+  background:linear-gradient(115deg,#351026 0%,#21101f 52%,#39102b 100%)!important;
+  box-shadow:0 0 0 2px rgba(255,104,173,.18),0 0 24px rgba(255,55,145,.38),0 14px 38px rgba(0,0,0,.62)!important;
+  padding:17px 19px!important;
+}
+html body .request-series-wrap .request-series-card:after{
+  content:""!important;
+  position:absolute!important;
+  top:0!important;left:16px!important;right:16px!important;height:2px!important;
+  background:linear-gradient(90deg,transparent,#ff9bc9,transparent)!important;
+  opacity:.9!important;
+  pointer-events:none!important;
+}
+html body .request-series-wrap .request-series-icon{
+  width:48px!important;height:48px!important;flex:0 0 48px!important;
+  border-radius:14px!important;
+  background:linear-gradient(145deg,#ffadd1,#f02d8d)!important;
+  box-shadow:0 0 0 3px rgba(255,126,187,.13),0 0 22px rgba(255,65,153,.5)!important;
+  font-size:29px!important;
+}
+html body .request-series-wrap .request-series-text strong{
+  color:#fff!important;font-size:15px!important;font-weight:850!important;
+  text-shadow:0 1px 10px rgba(255,90,165,.24)!important;
+}
+html body .request-series-wrap .request-series-text small{
+  color:#ffacd0!important;font-size:14px!important;font-weight:700!important;
+}
+html body .request-series-wrap .request-series-arrow{
+  color:#ffacd0!important;font-size:30px!important;
+}
+html body .request-series-wrap .request-series-card:hover{
+  border-color:#ffc0dc!important;
+  box-shadow:0 0 0 3px rgba(255,104,173,.2),0 0 32px rgba(255,55,145,.52),0 18px 42px rgba(0,0,0,.65)!important;
+}
+@media(max-width:750px){
+ html body .request-series-wrap .request-series-card{padding:13px 15px!important}
+ html body .request-series-wrap .request-series-icon{width:44px!important;height:44px!important;flex-basis:44px!important}
+}
+</style>
