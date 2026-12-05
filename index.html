@@ -218,8 +218,11 @@ header .search{width:100%!important;min-width:0!important;margin:0!important;}
   <div class="eyebrow">PERSONALIZAÇÃO DA PÁGINA INICIAL</div>
   <h2 style="margin:8px 0 4px">Destaque principal</h2>
   <p style="color:#aeb7c5;margin:0 0 18px">Escolha a imagem horizontal de fundo e os textos que aparecem sobre ela.</p>
-  <label>Imagem de fundo (recomendado 16:9, 1920 × 1080)<input id="featuredImageInput" type="file" accept="image/*"></label>
-  <div id="featuredImagePreview" style="height:150px;margin:8px 0 16px;border-radius:10px;background:#080b12 center/cover no-repeat;border:1px solid #39404d"></div>
+  <label>Imagem de fundo para computador (horizontal, recomendado 16:9)<input id="featuredImageInput" type="file" accept="image/*"></label>
+  <div id="featuredImagePreview" style="height:130px;margin:8px 0 14px;border-radius:10px;background:#080b12 center/cover no-repeat;border:1px solid #39404d"></div>
+  <label>Imagem para celular (vertical, recomendado 9:16)<input id="featuredMobileImageInput" type="file" accept="image/*"></label>
+  <small style="display:block;color:#aeb7c5;margin-top:4px">No celular, o site usará esta imagem. Se ficar vazia, usará a imagem de computador.</small>
+  <div id="featuredMobileImagePreview" style="height:170px;max-width:115px;margin:8px 0 16px;border-radius:10px;background:#080b12 center/contain no-repeat;border:1px solid #39404d"></div>
   <label>Frase pequena acima do título<input id="featuredEyebrowInput" maxlength="80" placeholder="CRISDRAMAFLIX ORIGINAL"></label>
   <label>Título principal<input id="featuredTitleInput" maxlength="120" placeholder="Nome do filme ou série"></label>
   <label>Informações (ex.: 1 temporada · 2026 · Suspense · Drama)<input id="featuredMetaInput" maxlength="140" placeholder="Drama · Romance · Minissérie"></label>
@@ -1414,19 +1417,20 @@ html body #inicio.prime-feature-hero *{box-sizing:border-box!important}
 </style>
 <script id="prime-featured-hero-controls">
 (()=> {
- const KEY='dramaflix_featured_hero_v1';let config={eyebrow:'CRISDRAMAFLIX ORIGINAL',title:'Descubra sua próxima história.',meta:'Drama · Minisséries · Doramas',synopsis:'As melhores minisséries, dramas e doramas para maratonar quando quiser.',imageUrl:''};let pendingFile=null,removeImage=false;
+ const KEY='dramaflix_featured_hero_v1';let config={eyebrow:'CRISDRAMAFLIX ORIGINAL',title:'Descubra sua próxima história.',meta:'Drama · Minisséries · Doramas',synopsis:'As melhores minisséries, dramas e doramas para maratonar quando quiser.',imageUrl:'',mobileImageUrl:''};let pendingFile=null,pendingMobileFile=null,removeImage=false,removeMobileImage=false;
  const el=id=>document.getElementById(id);
- window.applyFeaturedHeroConfig=(value)=>{if(!value||typeof value!=='object')return;config={...config,...value};el('featuredEyebrow').textContent=config.eyebrow||'';el('featuredTitle').textContent=config.title||'';el('featuredMeta').innerHTML=(config.meta||'').split('·').map(x=>'<span>'+escapeHTML(x.trim())+'</span>').join('');el('featuredSynopsis').textContent=config.synopsis||'';const bg=el('featuredBackdrop');if(config.imageUrl){bg.style.backgroundImage='url("'+String(config.imageUrl).replace(/["\\]/g,'')+'")';bg.classList.add('has-image')}else{bg.style.backgroundImage='radial-gradient(ellipse at 78% 38%,rgba(35,83,111,.55),transparent 42%),linear-gradient(120deg,#08131f,#142a3b 58%,#080d16)';bg.classList.remove('has-image')}};
+ window.applyFeaturedHeroConfig=(value)=>{if(!value||typeof value!=='object')return;config={...config,...value};el('featuredEyebrow').textContent=config.eyebrow||'';el('featuredTitle').textContent=config.title||'';el('featuredMeta').innerHTML=(config.meta||'').split('·').map(x=>'<span>'+escapeHTML(x.trim())+'</span>').join('');el('featuredSynopsis').textContent=config.synopsis||'';const bg=el('featuredBackdrop');const cleanUrl=value=>String(value||'').replace(/["\\]/g,'');if(config.imageUrl){bg.style.backgroundImage='url("'+cleanUrl(config.imageUrl)+'")';bg.style.setProperty('--featured-desktop-image','url("'+cleanUrl(config.imageUrl)+'")');bg.classList.add('has-image')}else{bg.style.backgroundImage='radial-gradient(ellipse at 78% 38%,rgba(35,83,111,.55),transparent 42%),linear-gradient(120deg,#08131f,#142a3b 58%,#080d16)';bg.style.setProperty('--featured-desktop-image',bg.style.backgroundImage);bg.classList.remove('has-image')}bg.style.setProperty('--featured-mobile-image','url("'+cleanUrl(config.mobileImageUrl||config.imageUrl)+'")');};
  window.openFeaturedHeroEditor=()=>{try{
   const modal=document.getElementById('featuredHeroModal');
   if(!modal)throw new Error('A janela de edição não foi encontrada.');
-  pendingFile=null;removeImage=false;
+  pendingFile=null;pendingMobileFile=null;removeImage=false;removeMobileImage=false;
   document.getElementById('featuredEyebrowInput').value=config.eyebrow||'';
   document.getElementById('featuredTitleInput').value=config.title||'';
   document.getElementById('featuredMetaInput').value=config.meta||'';
   document.getElementById('featuredSynopsisInput').value=config.synopsis||'';
-  document.getElementById('featuredImageInput').value='';
+  document.getElementById('featuredImageInput').value='';document.getElementById('featuredMobileImageInput').value='';
   document.getElementById('featuredImagePreview').style.backgroundImage=config.imageUrl?'url("'+String(config.imageUrl).replace(/["\\]/g,'')+'")':'none';
+  document.getElementById('featuredMobileImagePreview').style.backgroundImage=(config.mobileImageUrl||config.imageUrl)?'url("'+String(config.mobileImageUrl||config.imageUrl).replace(/["\\]/g,'')+'")':'none';
   modal.hidden=false;modal.classList.add('show');modal.style.cssText+=';display:flex!important;visibility:visible!important;opacity:1!important;z-index:2147483000!important;position:fixed!important;inset:0!important;pointer-events:auto!important';
   document.body.appendChild(modal);
   const saveButton=document.getElementById('saveFeaturedHeroBtn');
@@ -1459,7 +1463,8 @@ html body #inicio.prime-feature-hero *{box-sizing:border-box!important}
  window.closeFeaturedHeroEditor=()=>{const modal=el('featuredHeroModal');if(modal){modal.classList.remove('show');modal.style.display='none';modal.removeAttribute('aria-modal')}};
  window.clearFeaturedHeroImage=()=>{pendingFile=null;removeImage=true;el('featuredImageInput').value='';el('featuredImagePreview').style.backgroundImage='none'};
  el('featuredImageInput').addEventListener('change',e=>{pendingFile=e.target.files?.[0]||null;removeImage=false;if(pendingFile){const url=URL.createObjectURL(pendingFile);el('featuredImagePreview').style.backgroundImage='url("'+url+'")'}});
- window.saveFeaturedHero=async()=>{const btn=el('saveFeaturedHeroBtn');const previous=btn.textContent;try{btn.disabled=true;btn.textContent='Enviando imagem...';let imageUrl=config.imageUrl||'';if(removeImage)imageUrl='';const file=el('featuredImageInput')?.files?.[0]||pendingFile;if(file){if(!window.dramaflixUploadFeaturedFile)throw new Error('O módulo de envio de imagens ainda não ficou pronto. Atualize a página e tente novamente.');imageUrl=await window.dramaflixUploadFeaturedFile(file)}const next={eyebrow:el('featuredEyebrowInput').value.trim(),title:el('featuredTitleInput').value.trim(),meta:el('featuredMetaInput').value.trim(),synopsis:el('featuredSynopsisInput').value.trim(),imageUrl};if(!next.title)throw new Error('Informe o título do destaque.');btn.textContent='Salvando configuração...';if(!window.dramaflixSaveFeaturedHero)throw new Error('Integração Appwrite indisponível.');await window.dramaflixSaveFeaturedHero(next);config=next;window.applyFeaturedHeroConfig(config);window.closeFeaturedHeroEditor();alert('Destaque principal salvo e publicado.')}catch(err){console.error('Falha ao salvar destaque principal:',err);alert('Não foi possível salvar o destaque.\\n\\nDetalhe: '+(err.message||err)+'\\n\\nAbra F12 > Console para ver o diagnóstico completo.')}finally{btn.disabled=false;btn.textContent=previous}};
+ el('featuredMobileImageInput').addEventListener('change',e=>{pendingMobileFile=e.target.files?.[0]||null;removeMobileImage=false;if(pendingMobileFile){const url=URL.createObjectURL(pendingMobileFile);el('featuredMobileImagePreview').style.backgroundImage='url("'+url+'")'}});
+ window.saveFeaturedHero=async()=>{const btn=el('saveFeaturedHeroBtn');const previous=btn.textContent;try{btn.disabled=true;btn.textContent='Enviando imagem...';let imageUrl=config.imageUrl||'',mobileImageUrl=config.mobileImageUrl||'';if(removeImage)imageUrl='';if(removeMobileImage)mobileImageUrl='';const file=el('featuredImageInput')?.files?.[0]||pendingFile;const mobileFile=el('featuredMobileImageInput')?.files?.[0]||pendingMobileFile;if(file){if(!window.dramaflixUploadFeaturedFile)throw new Error('O módulo de envio de imagens ainda não ficou pronto. Atualize a página e tente novamente.');imageUrl=await window.dramaflixUploadFeaturedFile(file)}if(mobileFile){if(!window.dramaflixUploadFeaturedFile)throw new Error('O módulo de envio de imagens ainda não ficou pronto. Atualize a página e tente novamente.');mobileImageUrl=await window.dramaflixUploadFeaturedFile(mobileFile)}const next={eyebrow:el('featuredEyebrowInput').value.trim(),title:el('featuredTitleInput').value.trim(),meta:el('featuredMetaInput').value.trim(),synopsis:el('featuredSynopsisInput').value.trim(),imageUrl,mobileImageUrl};if(!next.title)throw new Error('Informe o título do destaque.');btn.textContent='Salvando configuração...';if(!window.dramaflixSaveFeaturedHero)throw new Error('Integração Appwrite indisponível.');await window.dramaflixSaveFeaturedHero(next);config=next;window.applyFeaturedHeroConfig(config);window.closeFeaturedHeroEditor();alert('Destaque principal salvo e publicado.')}catch(err){console.error('Falha ao salvar destaque principal:',err);alert('Não foi possível salvar o destaque.\\n\\nDetalhe: '+(err.message||err)+'\\n\\nAbra F12 > Console para ver o diagnóstico completo.')}finally{btn.disabled=false;btn.textContent=previous}};
  window.applyFeaturedHeroConfig(config);
 })();
 </script>
@@ -2961,5 +2966,40 @@ html body #catalogo #grid{
   background-position:center, right center!important;
   background-size:100% 100%, min(90vw,350px) auto!important;
  }
+}
+</style>
+
+<style id="crisdrama-featured-mobile-image-support">
+@media(max-width:760px){
+ html body #inicio.prime-feature-hero{
+  min-height:clamp(720px,195vw,900px)!important;
+  height:auto!important;
+  max-height:none!important;
+  padding:clamp(300px,92vw,430px) 20px 95px!important;
+  align-items:flex-end!important;
+  justify-content:flex-end!important;
+  overflow:hidden!important;
+  background:#090510!important;
+ }
+ html body #inicio.prime-feature-hero .prime-feature-hero__backdrop{
+  inset:0!important;
+  background-image:var(--featured-mobile-image)!important;
+  background-size:contain!important;
+  background-position:center top!important;
+  background-repeat:no-repeat!important;
+  background-color:#090510!important;
+ }
+ html body #inicio.prime-feature-hero .prime-feature-hero__shade{
+  background:linear-gradient(0deg,rgba(5,4,12,.99) 0%,rgba(5,4,12,.93) 19%,rgba(5,4,12,.38) 42%,rgba(5,4,12,.02) 70%)!important;
+ }
+ html body #inicio.prime-feature-hero .prime-feature-hero__content{
+  position:relative!important;
+  z-index:2!important;
+  width:100%!important;
+  max-width:none!important;
+ }
+}
+@media(max-width:390px){
+ html body #inicio.prime-feature-hero{min-height:760px!important;padding-left:16px!important;padding-right:16px!important}
 }
 </style>
