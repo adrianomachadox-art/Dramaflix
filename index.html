@@ -3070,3 +3070,55 @@ html body .empty{
  color:#e6b6cc!important;
 }
 </style>
+
+<style id="crisdrama-request-series-pink-highlight">
+/* Botão de solicitação: destaque rosa elegante e bem visível */
+html body .request-series-wrap .request-series-card{
+  position:relative!important;
+  overflow:hidden!important;
+  border:1.5px solid #ff5ca8!important;
+  background:linear-gradient(115deg,rgba(53,15,39,.98),rgba(28,13,29,.98) 58%,rgba(48,14,39,.98))!important;
+  box-shadow:0 0 0 1px rgba(255,92,168,.18),0 0 18px rgba(255,62,150,.28),0 12px 34px rgba(0,0,0,.55)!important;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,filter .22s ease!important;
+}
+html body .request-series-wrap .request-series-card:before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  pointer-events:none!important;
+  background:linear-gradient(105deg,rgba(255,105,180,.12),transparent 42%,rgba(255,105,180,.08))!important;
+}
+html body .request-series-wrap .request-series-card:hover{
+  transform:translateY(-3px)!important;
+  border-color:#ff9acb!important;
+  box-shadow:0 0 0 2px rgba(255,92,168,.16),0 0 26px rgba(255,62,150,.42),0 16px 38px rgba(0,0,0,.58)!important;
+  filter:brightness(1.08)!important;
+}
+html body .request-series-wrap .request-series-icon{
+  position:relative!important;
+  z-index:1!important;
+  background:linear-gradient(145deg,#ff8bc1,#ed328c)!important;
+  border:1px solid #ffb5d7!important;
+  color:#fff!important;
+  box-shadow:0 0 16px rgba(255,74,157,.42)!important;
+}
+html body .request-series-wrap .request-series-text,
+html body .request-series-wrap .request-series-arrow{
+  position:relative!important;
+  z-index:1!important;
+}
+html body .request-series-wrap .request-series-text strong{
+  color:#fff0f7!important;
+  font-weight:800!important;
+}
+html body .request-series-wrap .request-series-text small,
+html body .request-series-wrap .request-series-arrow{
+  color:#ff9bc9!important;
+}
+@media(max-width:750px){
+ html body .request-series-wrap .request-series-card{
+  border-width:1.5px!important;
+  box-shadow:0 0 0 1px rgba(255,92,168,.2),0 0 15px rgba(255,62,150,.3),0 10px 28px rgba(0,0,0,.55)!important;
+ }
+}
+</style>
