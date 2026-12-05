@@ -3418,3 +3418,41 @@ body.movie-editor-open #requestSeriesLink{visibility:hidden!important;pointer-ev
  #adminbar .adminbar-content>button{min-height:40px!important}
 }
 </style>
+
+<style id="crisdrama-full-cover-auto-fit">
+/* Exibe a arte inteira da capa, sem cortar topo, laterais ou título */
+html body .movie .poster{
+ width:100%!important;
+ aspect-ratio:2/3!important;
+ height:auto!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ overflow:hidden!important;
+ background:#100b15!important;
+}
+html body .movie .poster img{
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ max-width:100%!important;
+ max-height:100%!important;
+ object-fit:contain!important;
+ object-position:center center!important;
+}
+/* Remove o degradê sobre a arte para preservar a leitura da capa */
+html body .movie .poster:after{display:none!important}
+html body .detail-cover img,
+html body #detail .detail-cover img{
+ width:100%!important;
+ height:auto!important;
+ max-width:240px!important;
+ max-height:70vh!important;
+ object-fit:contain!important;
+ object-position:center!important;
+}
+@media(max-width:750px){
+ html body .movie .poster{aspect-ratio:2/3!important}
+ html body .movie .poster img{object-fit:contain!important}
+}
+</style>
