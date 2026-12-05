@@ -2546,3 +2546,142 @@ html body #catalogo #grid{
  }
 }
 </style>
+
+<style id="crisdrama-responsive-mobile-and-menu-typography">
+/* Desktop: menu mais legível sem empurrar a busca para cima dos links */
+@media(min-width:1101px){
+ html body>header{
+  grid-template-columns:auto minmax(0,1fr) minmax(175px,230px) auto!important;
+  column-gap:clamp(9px,1vw,16px)!important;
+ }
+ html body>header nav{gap:clamp(7px,.85vw,13px)!important}
+ html body>header nav a{
+  font-size:clamp(12px,.92vw,14px)!important;
+  line-height:1.25!important;
+  letter-spacing:0!important;
+ }
+}
+@media(min-width:701px) and (max-width:1100px){
+ html body>header{
+  grid-template-columns:auto minmax(0,1fr) minmax(145px,190px)!important;
+  grid-template-areas:"brand navigation search"!important;
+  column-gap:9px!important;
+  padding:10px 2.2%!important;
+ }
+ html body>header nav{gap:clamp(6px,.8vw,10px)!important}
+ html body>header nav a{
+  font-size:clamp(11px,1.12vw,13px)!important;
+  line-height:1.25!important;
+  letter-spacing:0!important;
+ }
+ html body>header .logo{font-size:22px!important}
+ html body>header .logo img{width:48px!important;height:48px!important;flex-basis:48px!important}
+ html body>header .search{max-width:190px!important}
+}
+/* Celular: marca e busca no topo, menu em faixa própria e rolagem horizontal */
+@media(max-width:700px){
+ html body>header{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(118px,.9fr)!important;
+  grid-template-areas:"brand search" "navigation navigation" "settings settings"!important;
+  align-items:center!important;
+  gap:8px 10px!important;
+  min-height:0!important;
+  height:auto!important;
+  padding:10px 12px 8px!important;
+ }
+ html body>header .logo{
+  grid-area:brand!important;
+  min-width:0!important;
+  gap:7px!important;
+  font-size:clamp(17px,4.5vw,21px)!important;
+  letter-spacing:.2px!important;
+  white-space:nowrap!important;
+ }
+ html body>header .logo img{
+  width:38px!important;height:38px!important;flex:0 0 38px!important;
+ }
+ html body>header nav{
+  grid-area:navigation!important;
+  display:flex!important;
+  width:100%!important;
+  min-width:0!important;
+  flex-wrap:nowrap!important;
+  gap:18px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  padding:5px 1px 7px!important;
+  margin:0!important;
+  scrollbar-width:none!important;
+  -webkit-overflow-scrolling:touch!important;
+ }
+ html body>header nav::-webkit-scrollbar{display:none!important}
+ html body>header nav a{
+  flex:0 0 auto!important;
+  white-space:nowrap!important;
+  font-size:13px!important;
+  line-height:1.35!important;
+  font-weight:700!important;
+  letter-spacing:0!important;
+  padding:3px 0!important;
+ }
+ html body>header .search{
+  grid-area:search!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:36px!important;
+  margin:0!important;
+  padding:6px 10px!important;
+  box-sizing:border-box!important;
+ }
+ html body>header .search input{
+  width:100%!important;
+  min-width:0!important;
+  font-size:12px!important;
+ }
+ html body>header #settingsBtn{
+  grid-area:settings!important;
+  justify-self:end!important;
+  display:inline-flex!important;
+  padding:7px 11px!important;
+  font-size:11px!important;
+  min-height:32px!important;
+ }
+ html body .hero{
+  min-height:330px!important;
+  padding:38px 5%!important;
+  background-position:center!important;
+ }
+ html body .hero h1{font-size:clamp(34px,9vw,48px)!important}
+ html body .hero p{font-size:14px!important;line-height:1.55!important}
+ html body .section{padding:22px 12px!important}
+ html body .section-head{gap:10px!important;align-items:flex-end!important}
+ html body .section-head h2{font-size:clamp(21px,5.5vw,26px)!important}
+ html body .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+ html body .shelf{gap:12px!important;padding-left:1px!important;padding-right:1px!important}
+ html body .shelf .movie{flex:0 0 clamp(105px,32vw,132px)!important;width:clamp(105px,32vw,132px)!important;min-width:0!important}
+ html body .movie h3{font-size:12px!important;line-height:1.35!important}
+ html body .meta{font-size:10px!important}
+ html body .language-badge{font-size:10px!important;padding:3px 7px!important}
+ html body .request-series-wrap{padding:10px 12px 22px!important}
+ html body .request-series-card{max-width:100%!important}
+ html body .detail{grid-template-columns:minmax(0,1fr)!important;padding:16px!important;gap:16px!important}
+ html body .detail img{max-width:190px!important}
+ html body .detail h2{font-size:27px!important}
+ html body .modal{padding:10px!important}
+ html body .dialog{max-height:94vh!important;border-radius:14px!important}
+ html body .footer{padding:22px 12px!important}
+}
+/* Telas muito estreitas */
+@media(max-width:390px){
+ html body>header{grid-template-columns:minmax(0,1fr) minmax(108px,.85fr)!important;padding-inline:9px!important}
+ html body>header .logo{font-size:16px!important;gap:5px!important}
+ html body>header .logo img{width:34px!important;height:34px!important;flex-basis:34px!important}
+ html body>header nav{gap:15px!important}
+ html body>header nav a{font-size:12px!important}
+ html body>header .search{height:34px!important;padding-inline:8px!important}
+ html body>header .search input{font-size:11px!important}
+ html body .shelf .movie{flex-basis:108px!important;width:108px!important}
+}
+</style>
