@@ -2685,3 +2685,43 @@ html body #catalogo #grid{
  html body .shelf .movie{flex-basis:108px!important;width:108px!important}
 }
 </style>
+
+<style id="crisdrama-menu-larger-search-far-right">
+/* Menu mais destacado e busca encostada à margem direita em telas grandes */
+@media(min-width:701px){
+ html body>header{
+  width:100%!important;
+  padding-right:2%!important;
+  column-gap:clamp(10px,1.25vw,20px)!important;
+ }
+ html body>header nav{
+  gap:clamp(10px,1.2vw,18px)!important;
+  min-width:0!important;
+ }
+ html body>header nav a{
+  font-size:clamp(14px,1.35vw,16px)!important;
+  font-weight:700!important;
+  line-height:1.3!important;
+ }
+ html body>header .search{
+  justify-self:end!important;
+  margin-left:auto!important;
+ }
+}
+@media(min-width:701px) and (max-width:1100px){
+ html body>header{
+  grid-template-columns:minmax(0,1fr) minmax(150px,190px)!important;
+  grid-template-areas:"navigation search"!important;
+  padding-left:2%!important;
+  padding-right:1.5%!important;
+ }
+ html body>header nav a{
+  font-size:clamp(13px,1.4vw,15px)!important;
+ }
+ html body>header .search{
+  width:100%!important;
+  max-width:190px!important;
+  margin-left:0!important;
+ }
+}
+</style>
