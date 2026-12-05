@@ -2725,3 +2725,63 @@ html body #catalogo #grid{
  }
 }
 </style>
+
+<style id="crisdrama-search-below-desktop-menu">
+/* Desktop/tablet: menu ocupa a primeira faixa e pesquisa fica abaixo, à direita */
+@media(min-width:701px){
+ html body>header{
+  display:grid!important;
+  grid-template-columns:auto minmax(0,1fr)!important;
+  grid-template-areas:"brand navigation" ". search" "settings settings"!important;
+  align-items:center!important;
+  column-gap:clamp(12px,1.5vw,22px)!important;
+  row-gap:6px!important;
+  height:auto!important;
+  min-height:0!important;
+  padding-top:10px!important;
+  padding-bottom:9px!important;
+ }
+ html body>header .logo{grid-area:brand!important}
+ html body>header nav{
+  grid-area:navigation!important;
+  width:100%!important;
+  min-width:0!important;
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:clamp(9px,1.15vw,17px)!important;
+  overflow:visible!important;
+  padding:5px 0!important;
+ }
+ html body>header nav a{
+  flex:0 0 auto!important;
+  white-space:nowrap!important;
+  font-size:clamp(14px,1.35vw,16px)!important;
+  font-weight:700!important;
+ }
+ html body>header .search{
+  grid-area:search!important;
+  justify-self:end!important;
+  width:min(230px,100%)!important;
+  max-width:230px!important;
+  min-width:0!important;
+  margin:0!important;
+ }
+ html body>header #settingsBtn{
+  grid-area:settings!important;
+  justify-self:end!important;
+ }
+}
+@media(min-width:701px) and (max-width:1100px){
+ html body>header{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-areas:"navigation" "search" "settings"!important;
+  row-gap:7px!important;
+ }
+ html body>header .logo{display:none!important}
+ html body>header nav{justify-content:space-between!important;gap:8px!important}
+ html body>header nav a{font-size:clamp(13px,1.4vw,15px)!important}
+ html body>header .search{width:min(210px,100%)!important;max-width:210px!important}
+}
+</style>
